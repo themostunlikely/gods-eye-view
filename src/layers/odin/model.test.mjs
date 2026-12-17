@@ -119,6 +119,26 @@ test('a valid snapshot normalizes with the live state derived', () => {
   assert.match(odinStatusLine(snapshot), /DISSIPATING/);
 });
 
+test('observation-only snapshots do not become a dissipating verdict', () => {
+  const payload = validPayload();
+  payload.live.status = 'RECORDING';
+  payload.live.density = 4.8;
+  payload.live.density_observed_utc = '2026-12-17T12:00:00Z';
+  payload.live.fetched_utc = '2026-12-17T12:01:00Z';
+  payload.live.wind_source_status = 'ok';
+  payload.live.wind_age_minutes = 1;
+  const snapshot = normalizeOdinSnapshot(payload);
+  assert.equal(snapshot.live.status, 'RECORDING');
+  assert.equal(snapshot.live.lagMinutes, null);
+  assert.equal(snapshot.live.densityObservedUtc, '2026-12-17T12:00:00Z');
+  assert.equal(snapshot.live.fetchedUtc, '2026-12-17T12:01:00Z');
+  assert.equal(snapshot.live.windSourceStatus, 'ok');
+  assert.equal(snapshot.live.windAgeMinutes, 1);
+  assert.match(odinStatusLine(snapshot), /RECORDING/);
+  assert.match(odinStatusLine(snapshot), /lag estimate unavailable/);
+  assert.doesNotMatch(odinStatusLine(snapshot), /DISSIPATING/);
+});
+
 test('a charging snapshot carries the lag and the corridor verdict', () => {
   const payload = validPayload();
   payload.live.density = 58.9;
