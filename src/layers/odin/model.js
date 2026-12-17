@@ -700,13 +700,26 @@ export function normalizeOdinSnapshot(payload) {
       kpEstimated: isFiniteNumber(live.kp_estimated)
         ? live.kp_estimated
         : null,
-      status:
-        density === null
+      // Observation-only collector states must not be converted into a
+      // charging/dissipating verdict. Legacy snapshots without an explicit
+      // collector state retain the historical anchor classification.
+      status: ['RECORDING', 'STALE', 'UNAVAILABLE', 'PARTIAL'].includes(live.status)
+        ? live.status
+        : density === null
           ? 'UNKNOWN'
           : lag === null
             ? 'DISSIPATING'
             : 'CHARGING',
       lagMinutes: adjustLag(lag, absorption),
+      densityObservedUtc: textOrNull(live.density_observed_utc),
+      windSourceStatus: textOrNull(live.wind_source_status),
+      windAgeMinutes: isFiniteNumber(live.wind_age_minutes) ? live.wind_age_minutes : null,
+      kpObservedUtc: textOrNull(live.kp_observed_utc),
+      fluxObservedUtc: textOrNull(live.flux_observed_utc),
+      imfObservedUtc: textOrNull(live.imf_observed_utc),
+      imfSourceStatus: textOrNull(live.imf_source_status),
+      imfAgeMinutes: isFiniteNumber(live.imf_age_minutes) ? live.imf_age_minutes : null,
+      fetchedUtc: textOrNull(live.fetched_utc),
       g1Window:
         typeof live.g1_window === 'string' ? live.g1_window : '',
       notes: typeof live.notes === 'string' ? live.notes : '',
@@ -749,8 +762,8 @@ export function odinStatusLine(snapshot) {
     live.density === null ? '—' : `${live.density} p/cm³`;
   const lag =
     live.lagMinutes === null
-      ? 'DISSIPATING'
-      : `lag ${live.lagMinutes.toFixed(1)} min`;
+      ? 'lag estimate unavailable'
+      : `lag estimate ${live.lagMinutes.toFixed(1)} min`;
   const kp = live.kp === null ? '—' : `Kp ${live.kp}`;
   return `ODIN · ${live.status} · Np ${density} · ${lag} · ${kp} · corridor ${verdict.adjusted}`;
 }
