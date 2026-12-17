@@ -1,3 +1,5 @@
+import { access, rename, rm } from 'node:fs/promises';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import cesium from 'vite-plugin-cesium';
 import vue from '@vitejs/plugin-vue';
@@ -175,6 +177,52 @@ export function pluginMiddlewareFirstPlugins() {
   ];
 }
 
+/**
+ * vite-plugin-cesium joins Vite's `base` into CESIUM_BASE_URL (so the page
+ * correctly requests `<base>cesium/Cesium.js`) but then copies the Cesium
+ * runtime to `outDir/<base>cesium/` — double-counting the base. Served from
+ * a subpath (GitHub Pages project site, base `/gods-eye-view/`), the script
+ * 404s and the app dies with "Cesium is not defined". Move the copied tree
+ * back to `outDir/cesium/` after the plugin's closeBundle copy. No-op at
+ * base `/` (Netlify/local), where the plugin's destination is already right.
+ */
+export function cesiumSubpathFixPlugin() {
+  let base = '/';
+  let outDir = 'dist';
+  return {
+    name: 'cesium-subpath-fix',
+    apply: 'build',
+    configResolved(config) {
+      base = config.base || '/';
+      outDir = config.build.outDir;
+    },
+    // order:'post' — closeBundle hooks otherwise run concurrently with
+    // vite-plugin-cesium's copy and this move races it.
+    closeBundle: {
+      order: 'post',
+      async handler() {
+        const prefix = base.replace(/^\/+|\/+$/g, '');
+        if (!prefix) return;
+        const from = join(outDir, prefix, 'cesium');
+        const to = join(outDir, 'cesium');
+        // vite-plugin-cesium copies in its own closeBundle; wait for its
+        // Cesium.js to land before moving the tree.
+        for (let i = 0; i < 300; i++) {
+          try { await access(join(from, 'Cesium.js')); break; }
+          catch { await new Promise((r) => setTimeout(r, 100)); }
+        }
+        try {
+          await rm(to, { recursive: true, force: true });
+          await rename(from, to);
+          await rm(join(outDir, prefix), { recursive: true, force: true });
+        } catch (err) {
+          if (err?.code !== 'ENOENT') throw err;
+        }
+      },
+    },
+  };
+}
+
 /** Build browser assets with explicit inputs; never load environment or providers. */
 export function createBrowserViteConfig({
   plugins = [],
@@ -198,6 +246,7 @@ export function createBrowserViteConfig({
       // Next, so no provider route answers a Host the server does not allow.
       hostCheckPlugin(),
       cesium(),
+      cesiumSubpathFixPlugin(),
       // Application views are Vue single-file components.
       vue(VUE_PLUGIN_OPTIONS),
       ...plugins,
