@@ -208,8 +208,12 @@ export function cesiumSubpathFixPlugin() {
         // vite-plugin-cesium copies in its own closeBundle; wait for its
         // Cesium.js to land before moving the tree.
         for (let i = 0; i < 300; i++) {
-          try { await access(join(from, 'Cesium.js')); break; }
-          catch { await new Promise((r) => setTimeout(r, 100)); }
+          try {
+            await access(join(from, 'Cesium.js'));
+            break;
+          } catch {
+            await new Promise((r) => setTimeout(r, 100));
+          }
         }
         try {
           await rm(to, { recursive: true, force: true });
