@@ -90,6 +90,34 @@ export function solarSystemBodies(date = new Date()) {
   }
   return bodies;
 }
+/**
+ * Belt rings (visual only): main asteroid belt between Mars and Jupiter
+ * (~2.2-3.2 AU) and Kuiper belt beyond Neptune (~30-50 AU, classical
+ * ring drawn 39-48 AU). Schematic heliocentric rings in the ecliptic
+ * plane, shown as geocentric directions like the bodies — a ring of
+ * dots around the Sun, NOT individual tracked objects.
+ */
+const BELTS = [
+  { name: 'Asteroid Belt', kind: 'asteroid-belt', color: '#ffffff',
+    innerAu: 2.2, outerAu: 3.2, pixelSize: 3 },
+  { name: 'Kuiper Belt', kind: 'kuiper-belt', color: '#00e5ff',
+    innerAu: 39, outerAu: 48, pixelSize: 3 },
+];
+export function solarSystemBelts(date = new Date()) {
+  const jd = date.getTime() / 86400000 + 2440587.5, T = (jd - 2451545) / 36525;
+  const earth = heliocentric(PLANETS[2], T);
+  return BELTS.map((belt) => {
+    const points = [];
+    for (let i = 0; i < 72; i++) {
+      const ring = i % 3;
+      const r = belt.innerAu + ((belt.outerAu - belt.innerAu) * ring) / 2;
+      const a = (Math.floor(i / 3) * 15 + ring * 5) * D2R;
+      const h = [r * Math.cos(a), r * Math.sin(a), 0];
+      points.push(directionOf(h.map((v, k) => v - earth[k]), date));
+    }
+    return { ...belt, points };
+  });
+}
 /** Flare impact visual state from snapshot live/shock (record-only). */
 export function flareImpact(snapshot) {
   const cls = snapshot?.live?.fluxClass ?? snapshot?.shock?.flarePeakClass ?? null;

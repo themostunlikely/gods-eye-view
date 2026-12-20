@@ -17,7 +17,12 @@ import {
 } from './model.js';
 export * from './model.js';
 export { createOdinSource } from './source.js';
-import { solarSystemBodies, flareImpact, schematicAltitudeM } from './solarSystem.js';
+import {
+  solarSystemBodies,
+  solarSystemBelts,
+  flareImpact,
+  schematicAltitudeM,
+} from './solarSystem.js';
 export * from './solarSystem.js';
 
 const msg = (text) => text;
@@ -669,9 +674,61 @@ export function createOdinLayer({
             edgeFade: 'keyhole', horizonCull: false, terrainOcclusion: false,
             gapPx: 15, verticalOnly: true, placement: 'above' });
         }
+        for (const belt of solarSystemBelts(new Date())) {
+          belt.points.forEach((p, pi) => {
+            points.push({
+              id: `odin-belt:${belt.kind}:${pi}`,
+              pos: fromDegrees(p.lon, p.lat, schematicAltitudeM(p.distanceAu)),
+              pixelSize: belt.pixelSize,
+              color: hexColor(belt.color, 0.55),
+              outlineColor: hexColor('#000000', 0.6),
+              outlineWidth: 1,
+              meta: { layerId: ODIN_LAYER_ID, kind: belt.kind, index: pi },
+            });
+          });
+          const lp = belt.points[0];
+          labels.push({
+            id: `odin-belt:${belt.kind}`,
+            position: fromDegrees(
+              lp.lon,
+              lp.lat,
+              schematicAltitudeM(lp.distanceAu),
+            ),
+            variant: 'label',
+            title: belt.name,
+            accent: belt.color,
+            priority: 1200,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: false,
+            terrainOcclusion: false,
+            gapPx: 12,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
         const sun = bodies[0];
         _points.set(points);
         _lines.set([
+          {
+            id: 'odin-sun-beam',
+            positions: [
+              fromDegrees(
+                sun.lon,
+                sun.lat,
+                schematicAltitudeM(sun.distanceAu),
+              ),
+              fromDegrees(sun.lon, sun.lat, 0),
+            ],
+            widthPx: flare.active ? 5 : 2,
+            mode: '3d',
+            style: {
+              kind: 'solid',
+              color: hexColor('#ffe600', flare.active ? 0.95 : 0.4),
+            },
+          },
           axisLineItem(snapshot.axisMeridian),
           ...snapshot.layers.map(layerRingItem),
           ...(snapshot.zones ?? []).flatMap((zone, zoneIndex) =>
