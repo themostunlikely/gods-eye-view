@@ -101,6 +101,7 @@
   "{count} files selected": {
     "other": "已选择 {count} 个文件"
   },
+  "Odin source unavailable": "Odin 数据源不可用",
   "{count} filters on": {
     "other": "已启用 {count} 个筛选条件"
   },

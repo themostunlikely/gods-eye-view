@@ -101,6 +101,7 @@
     "one": "{count} datamängd",
     "other": "{count} datamängder"
   },
+  "Odin source unavailable": "Odin-källan är inte tillgänglig",
   "{count} duplicate mappings merged": {
     "one": "{count} dubbelkartlagt objekt sammanslaget",
     "other": "{count} dubbelkartlagda objekt sammanslagna"
