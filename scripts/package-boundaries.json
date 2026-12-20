@@ -6890,7 +6890,9 @@
       "src/layers/flights/trackedCues.js",
       "src/ui/worldAgeWatch.js",
       "src/app/layers/odin.js",
-      "src/layers/odin/source.js"
+      "src/layers/odin/source.js",
+      "src/layers/odin/model.js",
+      "src/layers/odin/index.js"
     ],
     "external": [
       "@jtarrio/signals",

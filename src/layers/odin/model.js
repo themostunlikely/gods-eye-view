@@ -744,6 +744,7 @@ export function normalizeOdinSnapshot(payload) {
       // Density is a recorded variable only — no threshold, no
       // charging/dissipating verdict. Collector states pass through;
       // otherwise RECORDING when a density is present, UNKNOWN when not.
+      // i18n-ignore: collector status enum, shown as-is
       status: ['RECORDING', 'STALE', 'UNAVAILABLE', 'PARTIAL'].includes(
         live.status,
       )

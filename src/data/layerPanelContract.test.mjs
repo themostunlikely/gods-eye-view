@@ -25,9 +25,10 @@ import { installFakeResizeObserver } from '../testSupport/fakeResizeObserver.mjs
  * Layers this test cannot enable under Node, driven directly instead: their
  * module's handle and rows against the real panel. Keep it short.
  * bhote-koshi-2026 is a scene layer with no Data Layers row; its enable needs
- * the scene's camera rectangle.
+ * the scene's camera rectangle. Odin's enable fetches its live snapshot,
+ * which the no-network test support refuses.
  */
-const DRIVEN_DIRECTLY = ['bhote-koshi-2026'];
+const DRIVEN_DIRECTLY = ['bhote-koshi-2026', 'odin'];
 const TIME_STEPS = 6;
 
 // A frame, and the turn after it in which mutation records arrive.
