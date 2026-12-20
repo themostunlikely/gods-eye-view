@@ -101,6 +101,7 @@
     "one": "{count} Datensatz",
     "other": "{count} Datensätze"
   },
+  "Odin source unavailable": "Odin-Quelle nicht verfügbar",
   "{count} duplicate mappings merged": {
     "one": "{count} Duplikat zusammengeführt",
     "other": "{count} Duplikate zusammengeführt"
