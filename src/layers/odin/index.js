@@ -706,7 +706,11 @@ export function createOdinLayer({
             color: hexColor(iss.color, 0.95),
             outlineColor: hexColor('#ffffff', 0.9),
             outlineWidth: 1,
-            meta: { layerId: ODIN_LAYER_ID, kind: iss.kind, index: bodies.length },
+            meta: {
+              layerId: ODIN_LAYER_ID,
+              kind: iss.kind,
+              index: bodies.length,
+            },
           });
           labels.push({
             id: 'odin-body:ISS',
