@@ -663,16 +663,35 @@ export function createOdinLayer({
         const flare = flareImpact(snapshot);
         for (const [bi, body] of bodies.entries()) {
           const alt = schematicAltitudeM(body.distanceAu);
-          points.push({ id: `odin-body:${body.name}`, pos: fromDegrees(body.lon, body.lat, alt),
-            pixelSize: body.pixelSize, color: hexColor(body.color, 0.95),
-            outlineColor: hexColor('#000000', 0.85), outlineWidth: 1,
-            meta: { layerId: ODIN_LAYER_ID, kind: body.kind, index: bi } });
-          labels.push({ id: `odin-body:${body.name}`, position: fromDegrees(body.lon, body.lat, alt),
-            variant: 'label', title: body.kind === 'sun' && flare.active ? `☀ Sun · ${flare.flareClass} flare` : body.name,
-            accent: body.color, priority: body.kind === 'sun' ? 5000 : 1500,
-            collisionGroup: 'ambient-label', paintLane: 'ambient-label', interactive: false,
-            edgeFade: 'keyhole', horizonCull: false, terrainOcclusion: false,
-            gapPx: 15, verticalOnly: true, placement: 'above' });
+          points.push({
+            id: `odin-body:${body.name}`,
+            pos: fromDegrees(body.lon, body.lat, alt),
+            pixelSize: body.pixelSize,
+            color: hexColor(body.color, 0.95),
+            outlineColor: hexColor('#000000', 0.85),
+            outlineWidth: 1,
+            meta: { layerId: ODIN_LAYER_ID, kind: body.kind, index: bi },
+          });
+          labels.push({
+            id: `odin-body:${body.name}`,
+            position: fromDegrees(body.lon, body.lat, alt),
+            variant: 'label',
+            title:
+              body.kind === 'sun' && flare.active
+                ? `☀ Sun · ${flare.flareClass} flare`
+                : body.name,
+            accent: body.color,
+            priority: body.kind === 'sun' ? 5000 : 1500,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: false,
+            terrainOcclusion: false,
+            gapPx: 15,
+            verticalOnly: true,
+            placement: 'above',
+          });
         }
         for (const belt of solarSystemBelts(new Date())) {
           belt.points.forEach((p, pi) => {
@@ -715,11 +734,7 @@ export function createOdinLayer({
           {
             id: 'odin-sun-beam',
             positions: [
-              fromDegrees(
-                sun.lon,
-                sun.lat,
-                schematicAltitudeM(sun.distanceAu),
-              ),
+              fromDegrees(sun.lon, sun.lat, schematicAltitudeM(sun.distanceAu)),
               fromDegrees(sun.lon, sun.lat, 0),
             ],
             widthPx: flare.active ? 5 : 2,
