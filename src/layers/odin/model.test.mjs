@@ -65,14 +65,19 @@ test('verdict is the longitude deviation from the -120.5 axis', () => {
   assert.equal(verdictForLongitude(ODIN_AXIS_MERIDIAN).deviation, 0);
 });
 
-test('lag is 1450/Np above the threshold and null below it', () => {
+test('lag is 1450/Np for any positive density, no threshold gate', () => {
   assert.equal(lagMinutes(10).toFixed(1), '145.0');
   assert.equal(lagMinutes(28.4).toFixed(1), '51.1');
   assert.equal(lagMinutes(58.9).toFixed(1), '24.6');
   assert.equal(lagMinutes(100).toFixed(1), '14.5');
-  assert.equal(lagMinutes(9.9), null);
-  assert.equal(lagMinutes(4.8), null);
+  // Below the old threshold of 10 the raw estimate is still recorded.
+  assert.equal(lagMinutes(9.9).toFixed(1), '146.5');
+  assert.equal(lagMinutes(4.8).toFixed(1), '302.1');
+  assert.equal(lagMinutes(1.63).toFixed(1), '889.6');
+  assert.equal(lagMinutes(0), null);
+  assert.equal(lagMinutes(-1), null);
   assert.equal(lagMinutes(null), null);
+  assert.equal(lagMinutes(undefined), null);
 });
 
 test('ground absorption scales from the quiet-day references', () => {
@@ -112,14 +117,17 @@ test('a valid snapshot normalizes with the live state derived', () => {
   assert.equal(snapshot.knownPoints.length, 12);
   assert.equal(snapshot.crossPoints.length, 20);
   assert.equal(snapshot.v2Nodes.length, 4);
-  assert.equal(snapshot.live.status, 'DISSIPATING');
-  assert.equal(snapshot.live.lagMinutes, null);
+  // Density 4.8 is below the old threshold of 10: still RECORDING, with
+  // the raw lag estimate recorded and no dissipating verdict.
+  assert.equal(snapshot.live.status, 'RECORDING');
+  assert.equal(snapshot.live.lagMinutes.toFixed(1), '302.1');
   assert.equal(snapshot.ground.absorption, null);
   assert.equal(corridorVerdict(snapshot).adjusted, 'Direct');
-  assert.match(odinStatusLine(snapshot), /DISSIPATING/);
+  assert.match(odinStatusLine(snapshot), /RECORDING/);
+  assert.doesNotMatch(odinStatusLine(snapshot), /DISSIPATING|CHARGING/);
 });
 
-test('observation-only snapshots do not become a dissipating verdict', () => {
+test('observation-only snapshots record raw values, no verdict', () => {
   const payload = validPayload();
   payload.live.status = 'RECORDING';
   payload.live.density = 4.8;
@@ -129,22 +137,31 @@ test('observation-only snapshots do not become a dissipating verdict', () => {
   payload.live.wind_age_minutes = 1;
   const snapshot = normalizeOdinSnapshot(payload);
   assert.equal(snapshot.live.status, 'RECORDING');
-  assert.equal(snapshot.live.lagMinutes, null);
+  assert.equal(snapshot.live.lagMinutes.toFixed(1), '302.1');
   assert.equal(snapshot.live.densityObservedUtc, '2026-12-17T12:00:00Z');
   assert.equal(snapshot.live.fetchedUtc, '2026-12-17T12:01:00Z');
   assert.equal(snapshot.live.windSourceStatus, 'ok');
   assert.equal(snapshot.live.windAgeMinutes, 1);
   assert.match(odinStatusLine(snapshot), /RECORDING/);
-  assert.match(odinStatusLine(snapshot), /lag estimate unavailable/);
-  assert.doesNotMatch(odinStatusLine(snapshot), /DISSIPATING/);
+  assert.match(odinStatusLine(snapshot), /lag estimate 302\.1 min/);
+  assert.doesNotMatch(odinStatusLine(snapshot), /DISSIPATING|CHARGING/);
 });
 
-test('a charging snapshot carries the lag and the corridor verdict', () => {
+test('a high-density snapshot records the lag, still no charging verdict', () => {
   const payload = validPayload();
   payload.live.density = 58.9;
   const snapshot = normalizeOdinSnapshot(payload);
-  assert.equal(snapshot.live.status, 'CHARGING');
+  assert.equal(snapshot.live.status, 'RECORDING');
   assert.equal(snapshot.live.lagMinutes.toFixed(1), '24.6');
+});
+
+test('missing density is UNKNOWN with no lag estimate', () => {
+  const payload = validPayload();
+  payload.live.density = null;
+  const snapshot = normalizeOdinSnapshot(payload);
+  assert.equal(snapshot.live.status, 'UNKNOWN');
+  assert.equal(snapshot.live.lagMinutes, null);
+  assert.match(odinStatusLine(snapshot), /lag estimate unavailable/);
 });
 
 test('a snapshot with the wrong grid counts is rejected', () => {

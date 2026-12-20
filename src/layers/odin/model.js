@@ -2,9 +2,12 @@
  * Odin-SCPM grid model — pure functions only.
  *
  * The numbers and rules here are Jason's model, as handed to this layer.
- * They are data and formulas, not the model's locked code: the charging
- * rule is lag = 1450 / Np when Np >= 10 (threshold lowered from 28.4,
- * Jason 2026-12-01), else DISSIPATING; the verdict
+ * They are data and formulas, not the model's locked code. Density is a
+ * recorded variable only (Jason 2026-12-17): no density threshold gates
+ * anything here, and the former threshold of 10 was removed from this
+ * public code 2026-12-19. The raw lag estimate is lag = 1450 / Np for
+ * any positive density — a recorded number, not an activation claim.
+ * The verdict
  * is the longitude's deviation from the -120.5 axis meridian (<=1.2 Direct,
  * <=10 Grid, else Ghost); the ground extension is a first-pass scaling
  * Jason corrects. Nothing here runs or reproduces the locked model file.
@@ -12,9 +15,7 @@
 
 /** The axis meridian: verdicts are deviations from this longitude. */
 export const ODIN_AXIS_MERIDIAN = -120.5;
-/** Density at or above this charges; below it the model dissipates. */
-export const ODIN_CHARGE_THRESHOLD = 10;
-/** Charging lag constant: lag_minutes = base / density. */
+/** Lag-estimate constant: lag_minutes = base / density (record-only). */
 export const ODIN_BASE_CONSTANT = 1450;
 /** Quiet-day reference values for the ground-absorption scaling. */
 export const ODIN_TELLURIC_REF = 100;
@@ -64,20 +65,16 @@ export function verdictForLongitude(lon, axisMeridian = ODIN_AXIS_MERIDIAN) {
 }
 
 /**
- * Charging lag in minutes for a solar plasma density, or null when the
- * model dissipates (density below the charge threshold).
+ * Raw lag estimate in minutes for a solar plasma density: 1450 / Np for
+ * any positive finite density, null only when density is missing or
+ * non-positive. Density is recorded, not gated — this number carries no
+ * activation claim (Jason 2026-12-17; threshold removed 2026-12-19).
  * @param {number|null|undefined} density protons/cm3
  * @returns {number|null}
  */
 export function lagMinutes(density, baseConstant = ODIN_BASE_CONSTANT) {
-  if (!isFiniteNumber(density) || density < ODIN_CHARGE_THRESHOLD)
-    return null;
+  if (!isFiniteNumber(density) || density <= 0) return null;
   return baseConstant / density;
-}
-
-/** Whether a density charges the model at all. */
-export function isCharging(density) {
-  return lagMinutes(density) !== null;
 }
 
 /**
@@ -700,16 +697,14 @@ export function normalizeOdinSnapshot(payload) {
       kpEstimated: isFiniteNumber(live.kp_estimated)
         ? live.kp_estimated
         : null,
-      // Observation-only collector states must not be converted into a
-      // charging/dissipating verdict. Legacy snapshots without an explicit
-      // collector state retain the historical anchor classification.
+      // Density is a recorded variable only — no threshold, no
+      // charging/dissipating verdict. Collector states pass through;
+      // otherwise RECORDING when a density is present, UNKNOWN when not.
       status: ['RECORDING', 'STALE', 'UNAVAILABLE', 'PARTIAL'].includes(live.status)
         ? live.status
         : density === null
           ? 'UNKNOWN'
-          : lag === null
-            ? 'DISSIPATING'
-            : 'CHARGING',
+          : 'RECORDING',
       lagMinutes: adjustLag(lag, absorption),
       densityObservedUtc: textOrNull(live.density_observed_utc),
       windSourceStatus: textOrNull(live.wind_source_status),
@@ -763,7 +758,7 @@ export function odinStatusLine(snapshot) {
   const lag =
     live.lagMinutes === null
       ? 'lag estimate unavailable'
-      : `lag estimate ${live.lagMinutes.toFixed(1)} min`;
+      : `lag estimate ${live.lagMinutes.toFixed(1)} min (${(live.lagMinutes / 1440).toFixed(2)} d)`;
   const kp = live.kp === null ? '—' : `Kp ${live.kp}`;
   return `ODIN · ${live.status} · Np ${density} · ${lag} · ${kp} · corridor ${verdict.adjusted}`;
 }

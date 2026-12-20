@@ -224,7 +224,7 @@ export function createOdinLayer({
     const live = snapshot.live;
     const verdict = corridorVerdict(snapshot);
     const lines = [
-      '— Live observations (not a charging verdict) —',
+      '— Live observations (density recorded, no threshold) —',
       live.density === null
         ? 'Solar proton density Np —'
         : `Solar proton density Np ${live.density} p/cm³`,
@@ -233,12 +233,10 @@ export function createOdinLayer({
         : `Solar-wind speed ${live.speedKms} km/s`,
       live.fluxClass ? `GOES X-ray ${live.fluxClass}` : 'GOES X-ray —',
       live.kp === null ? 'Kp —' : `Kp ${live.kp}`,
-      live.status === 'RECORDING' || live.status === 'STALE' || live.status === 'UNAVAILABLE' || live.status === 'PARTIAL'
-        ? `Data state: ${live.status}`
-        : `Legacy anchor state: ${live.status}`,
+      `Data state: ${live.status}`,
       live.lagMinutes === null
-        ? 'Lag estimate unavailable; this is not evidence of no effect'
-        : `Legacy anchor lag estimate: ${live.lagMinutes.toFixed(1)} min`,
+        ? 'Lag estimate unavailable (no density recorded)'
+        : `Lag estimate 1450/Np: ${live.lagMinutes.toFixed(1)} min (${(live.lagMinutes / 1440).toFixed(2)} d) — recorded value, not an activation claim`,
       live.densityObservedUtc ? `Np observed ${live.densityObservedUtc}` : 'Np observation time —',
       live.windSourceStatus ? `Solar-wind feed: ${live.windSourceStatus}${live.windAgeMinutes !== null ? ` · age ${live.windAgeMinutes} min` : ''}` : 'Solar-wind feed freshness —',
       live.imfSourceStatus ? `IMF feed: ${live.imfSourceStatus}${live.imfAgeMinutes !== null ? ` · age ${live.imfAgeMinutes} min` : ''}` : 'IMF feed freshness —',
