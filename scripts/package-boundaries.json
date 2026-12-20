@@ -6892,6 +6892,8 @@
       "src/app/layers/odin.js",
       "src/layers/odin/source.js",
       "src/layers/odin/model.js",
+      "src/layers/odin/solarSystem.js",
+      "src/layers/odin/solarSystem.test.mjs",
       "src/layers/odin/index.js"
     ],
     "external": [
@@ -7906,6 +7908,8 @@
       "src/app/layers/odin.js",
       "src/layers/odin/source.js",
       "src/layers/odin/model.js",
+      "src/layers/odin/solarSystem.js",
+      "src/layers/odin/solarSystem.test.mjs",
       "src/layers/odin/index.js"
     ],
     "external": [
@@ -8899,7 +8903,9 @@
       "src/sources/requestDeadline.js",
       "src/sources/retryAfter.js",
       "src/layers/odin/source.js",
-      "src/layers/odin/model.js"
+      "src/layers/odin/model.js",
+      "src/layers/odin/solarSystem.js",
+      "src/layers/odin/solarSystem.test.mjs"
     ],
     "external": []
   },

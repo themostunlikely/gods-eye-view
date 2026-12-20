@@ -17,6 +17,14 @@ import {
 } from './model.js';
 export * from './model.js';
 export { createOdinSource } from './source.js';
+import {
+  solarSystemBodies,
+  solarSystemBelts,
+  fetchIssPosition,
+  flareImpact,
+  schematicAltitudeM,
+} from './solarSystem.js';
+export * from './solarSystem.js';
 
 const msg = (text) => text;
 
@@ -618,7 +626,10 @@ export function createOdinLayer({
       const request = new AbortController();
       _request = request;
       try {
-        const snapshot = await source.getSnapshot({ signal: request.signal });
+        const [snapshot, iss] = await Promise.all([
+          source.getSnapshot({ signal: request.signal }),
+          fetchIssPosition(fetch, request.signal).catch(() => null),
+        ]);
         if (request.signal.aborted || _request !== request || !_enabled)
           return false;
         _snapshot = snapshot;
@@ -652,8 +663,126 @@ export function createOdinLayer({
             outlineWidth: 1,
             meta: { layerId: ODIN_LAYER_ID, kind: 'moving-cell', index: ci },
           });
+        const bodies = solarSystemBodies(new Date());
+        const flare = flareImpact(snapshot);
+        for (const [bi, body] of bodies.entries()) {
+          const alt = schematicAltitudeM(body.distanceAu);
+          points.push({
+            id: `odin-body:${body.name}`,
+            pos: fromDegrees(body.lon, body.lat, alt),
+            pixelSize: body.pixelSize,
+            color: hexColor(body.color, 0.95),
+            outlineColor: hexColor('#000000', 0.85),
+            outlineWidth: 1,
+            meta: { layerId: ODIN_LAYER_ID, kind: body.kind, index: bi },
+          });
+          labels.push({
+            id: `odin-body:${body.name}`,
+            position: fromDegrees(body.lon, body.lat, alt),
+            variant: 'label',
+            title:
+              // i18n-ignore: proper name (Sun) plus flare class, not translated
+              body.kind === 'sun' && flare.active
+                ? `☀ Sun · ${flare.flareClass} flare`
+                : body.name,
+            accent: body.color,
+            priority: body.kind === 'sun' ? 5000 : 1500,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: false,
+            terrainOcclusion: false,
+            gapPx: 15,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
+        if (iss) {
+          const alt = Math.round(iss.altitudeKm * 1000);
+          points.push({
+            id: 'odin-body:ISS',
+            pos: fromDegrees(iss.lon, iss.lat, alt),
+            pixelSize: iss.pixelSize,
+            color: hexColor(iss.color, 0.95),
+            outlineColor: hexColor('#ffffff', 0.9),
+            outlineWidth: 1,
+            meta: {
+              layerId: ODIN_LAYER_ID,
+              kind: iss.kind,
+              index: bodies.length,
+            },
+          });
+          labels.push({
+            id: 'odin-body:ISS',
+            position: fromDegrees(iss.lon, iss.lat, alt),
+            variant: 'label',
+            // i18n-ignore: proper name (ISS) plus altitude, not translated
+            title: `ISS · ${Math.round(iss.altitudeKm)} km`,
+            accent: iss.color,
+            priority: 2500,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: false,
+            terrainOcclusion: false,
+            gapPx: 15,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
+        for (const belt of solarSystemBelts(new Date())) {
+          belt.points.forEach((p, pi) => {
+            points.push({
+              id: `odin-belt:${belt.kind}:${pi}`,
+              pos: fromDegrees(p.lon, p.lat, schematicAltitudeM(p.distanceAu)),
+              pixelSize: belt.pixelSize,
+              color: hexColor(belt.color, 0.55),
+              outlineColor: hexColor('#000000', 0.6),
+              outlineWidth: 1,
+              meta: { layerId: ODIN_LAYER_ID, kind: belt.kind, index: pi },
+            });
+          });
+          const lp = belt.points[0];
+          labels.push({
+            id: `odin-belt:${belt.kind}`,
+            position: fromDegrees(
+              lp.lon,
+              lp.lat,
+              schematicAltitudeM(lp.distanceAu),
+            ),
+            variant: 'label',
+            title: belt.name,
+            accent: belt.color,
+            priority: 1200,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: false,
+            terrainOcclusion: false,
+            gapPx: 12,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
+        const sun = bodies[0];
         _points.set(points);
         _lines.set([
+          {
+            id: 'odin-sun-beam',
+            positions: [
+              fromDegrees(sun.lon, sun.lat, schematicAltitudeM(sun.distanceAu)),
+              fromDegrees(sun.lon, sun.lat, 0),
+            ],
+            widthPx: flare.active ? 5 : 2,
+            mode: '3d',
+            style: {
+              kind: 'solid',
+              color: hexColor('#ffe600', flare.active ? 0.95 : 0.4),
+            },
+          },
           axisLineItem(snapshot.axisMeridian),
           ...snapshot.layers.map(layerRingItem),
           ...(snapshot.zones ?? []).flatMap((zone, zoneIndex) =>
