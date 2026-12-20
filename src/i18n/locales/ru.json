@@ -102,6 +102,7 @@
     "other": "{count} города с уличными снимками — нажмите на любой, чтобы перелететь"
   },
   "Odin source unavailable": "Источник Odin недоступен",
+  "Odin Grid": "Сетка Одина",
   "{count} CONTACTS": {
     "one": "{count} КОНТАКТ",
     "few": "{count} КОНТАКТА",

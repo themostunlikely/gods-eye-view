@@ -102,6 +102,7 @@
     "other": "{count} contatos no enquadramento"
   },
   "Odin source unavailable": "Fonte Odin indisponível",
+  "Odin Grid": "Grade de Odin",
   "{count} data layers could not be cleared": {
     "one": "Não foi possível limpar {count} camada de dados",
     "many": "Não foi possível limpar {count} de camadas de dados",

@@ -102,6 +102,7 @@
     "other": "{count} datamängder"
   },
   "Odin source unavailable": "Odin-källan är inte tillgänglig",
+  "Odin Grid": "Odin-rutnät",
   "{count} duplicate mappings merged": {
     "one": "{count} dubbelkartlagt objekt sammanslaget",
     "other": "{count} dubbelkartlagda objekt sammanslagna"

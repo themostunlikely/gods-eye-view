@@ -102,6 +102,7 @@
     "other": "已選擇 {count} 個文件"
   },
   "Odin source unavailable": "Odin 數據源不可用",
+  "Odin Grid": "奧丁網格",
   "{count} filters on": {
     "other": "已啟用 {count} 個篩選條件"
   },
