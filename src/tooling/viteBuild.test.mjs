@@ -36,8 +36,9 @@ test('explicit build inputs preserve browser-only defines, plugin order and loop
   assert.equal(config.plugins[1].enforce, 'pre');
   assert.equal(config.plugins[2].name, 'host-check');
   assert.equal(config.plugins[2].enforce, 'pre');
-  assert.equal(config.plugins[4].name, 'vite:vue');
-  assert.equal(config.plugins[5], plugin);
+  assert.equal(config.plugins[4].name, 'cesium-subpath-fix');
+  assert.equal(config.plugins[5].name, 'vite:vue');
+  assert.equal(config.plugins[6], plugin);
   assert.equal(config.server.host, 'localhost');
   assert.equal(config.server.port, 4173);
   assert.deepEqual(config.server.allowedHosts, ['localhost', '127.0.0.1']);
