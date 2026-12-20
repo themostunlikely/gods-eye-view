@@ -680,8 +680,8 @@ export function createOdinLayer({
             id: `odin-body:${body.name}`,
             position: fromDegrees(body.lon, body.lat, alt),
             variant: 'label',
-            // i18n-ignore: proper name (Sun) plus flare class, not translated
             title:
+              // i18n-ignore: proper name (Sun) plus flare class, not translated
               body.kind === 'sun' && flare.active
                 ? `☀ Sun · ${flare.flareClass} flare`
                 : body.name,
