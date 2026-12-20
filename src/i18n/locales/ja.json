@@ -101,6 +101,7 @@
   "{count} files selected": {
     "other": "{count}個のファイルを選択済み"
   },
+  "Odin source unavailable": "Odinソースは利用できません",
   "{count} filters on": {
     "other": "{count}件のフィルター適用中"
   },

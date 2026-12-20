@@ -101,6 +101,7 @@
     "two": "{count} מגעים במסגרת",
     "other": "{count} מגעים במסגרת"
   },
+  "Odin source unavailable": "מקור Odin אינו זמין",
   "{count} data layers could not be cleared": {
     "one": "{count} שכבת נתונים לא נוקתה",
     "two": "{count} שכבות נתונים לא נוקו",
