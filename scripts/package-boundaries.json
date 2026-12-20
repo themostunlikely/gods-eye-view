@@ -6888,7 +6888,11 @@
       "src/ui/dataAge.js",
       "src/ui/ageTick.js",
       "src/layers/flights/trackedCues.js",
-      "src/ui/worldAgeWatch.js"
+      "src/ui/worldAgeWatch.js",
+      "src/app/layers/odin.js",
+      "src/layers/odin/source.js",
+      "src/layers/odin/model.js",
+      "src/layers/odin/index.js"
     ],
     "external": [
       "@jtarrio/signals",
@@ -7898,7 +7902,11 @@
       "src/ui/dataAge.js",
       "src/cockpitSubjects.js",
       "src/ui/ageTick.js",
-      "src/layers/flights/trackedCues.js"
+      "src/layers/flights/trackedCues.js",
+      "src/app/layers/odin.js",
+      "src/layers/odin/source.js",
+      "src/layers/odin/model.js",
+      "src/layers/odin/index.js"
     ],
     "external": [
       "@jtarrio/signals",
@@ -8889,7 +8897,9 @@
       "src/sources/proxyRows.js",
       "src/sources/reference.js",
       "src/sources/requestDeadline.js",
-      "src/sources/retryAfter.js"
+      "src/sources/retryAfter.js",
+      "src/layers/odin/source.js",
+      "src/layers/odin/model.js"
     ],
     "external": []
   },

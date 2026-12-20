@@ -559,6 +559,7 @@ export function createOdinLayer({
     updateInterval: 300000,
 
     init(viewer) {
+      if (_viewer === viewer) return;
       if (_viewer) throw new Error('Odin layer is already initialized');
       const draw = drawOf(viewer);
       _points = draw.points({

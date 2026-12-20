@@ -101,6 +101,8 @@
     "many": "{count} di contatti inquadrati",
     "other": "{count} contatti inquadrati"
   },
+  "Odin source unavailable": "Fonte Odin non disponibile",
+  "Odin Grid": "Griglia di Odin",
   "{count} data layers could not be cleared": {
     "one": "{count} livello dati non è stato disattivato",
     "many": "{count} di livelli dati non sono stati disattivati",
