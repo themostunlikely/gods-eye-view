@@ -6,8 +6,8 @@
  * Asteroids: J2000 osculating elements (MPC, rounded). Belts: schematic
  * asteroid (2.2-3.2 AU) and Kuiper (39-48 AU) rings. Positions are
  * geocentric directions; altitude is schematic log-distance so bodies
- * are visible around the globe, NOT to scale. ISS: live position from
- * wheretheiss.at (free, no key), real altitude. Free/public data only.
+ * are visible around the globe, NOT to scale. ISS: live position from wheretheiss.at
+ * (free, no key), shown at real altitude. Free/public data only.
  */
 const D2R = Math.PI / 180;
 // a[AU], e, I[deg], L[deg], ϖ[deg], Ω[deg] + rates/century
