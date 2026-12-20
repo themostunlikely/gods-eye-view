@@ -3,7 +3,8 @@
  * Approximate Keplerian elements: JPL "Keplerian Elements for
  * Approximate Positions of the Major Planets" (Standish), Table 1,
  * valid 1800-2050. Moon: low-precision geocentric formula (Meeus).
- * Asteroids: J2000 osculating elements (MPC, rounded). Positions are
+ * Asteroids: J2000 osculating elements (MPC, rounded). Belts: schematic
+ * asteroid (2.2-3.2 AU) and Kuiper (39-48 AU) rings. Positions are
  * geocentric directions; altitude is schematic log-distance so bodies
  * are visible around the globe, NOT to scale. Free/public data only.
  */
