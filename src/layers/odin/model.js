@@ -89,7 +89,9 @@ export function groundAbsorption(
 ) {
   if (!isFiniteNumber(telluricMvPerKm) || !isFiniteNumber(conductivitySPerM))
     return null;
-  return (telluricMvPerKm / telluricRef) * (conductivitySPerM / conductivityRef);
+  return (
+    (telluricMvPerKm / telluricRef) * (conductivitySPerM / conductivityRef)
+  );
 }
 
 const VERDICT_STEPS = ['Direct', 'Grid', 'Ghost'];
@@ -126,7 +128,16 @@ export function adjustLag(lag, absorption) {
 export function fluxClass(flux) {
   if (!isFiniteNumber(flux) || flux <= 0) return null;
   const mantissa = flux / 10 ** Math.floor(Math.log10(flux));
-  const band = flux < 1e-7 ? 'A' : flux < 1e-6 ? 'B' : flux < 1e-5 ? 'C' : flux < 1e-4 ? 'M' : 'X';
+  const band =
+    flux < 1e-7
+      ? 'A'
+      : flux < 1e-6
+        ? 'B'
+        : flux < 1e-5
+          ? 'C'
+          : flux < 1e-4
+            ? 'M'
+            : 'X';
   return `${band}${mantissa.toFixed(1)}`;
 }
 
@@ -143,16 +154,14 @@ const validPoint = (point) =>
 
 const normalizePoints = (rows) =>
   Array.isArray(rows)
-    ? rows
-        .filter(validPoint)
-        .map((point) => ({
-          name: point.name.trim(),
-          lat: point.lat,
-          lon: point.lon,
-          ...(typeof point.note === 'string' && point.note
-            ? { note: point.note }
-            : {}),
-        }))
+    ? rows.filter(validPoint).map((point) => ({
+        name: point.name.trim(),
+        lat: point.lat,
+        lon: point.lon,
+        ...(typeof point.note === 'string' && point.note
+          ? { note: point.note }
+          : {}),
+      }))
     : [];
 
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -188,7 +197,6 @@ const normalizeLayers = (rows) =>
         }))
         .sort((a, b) => a.number - b.number)
     : [];
-
 
 const validLonLat = (pair) =>
   Array.isArray(pair) &&
@@ -434,7 +442,6 @@ const normalizePredictions = (rows) =>
         }))
     : [];
 
-
 /**
  * Effects ledger (Jason, 2026-12-11): trigger-free measurement in the
  * running model. Every event recorded with measured inputs and measured
@@ -490,8 +497,12 @@ const normalizeEffectsLedger = (rows) =>
               solarWindSpeedKms: isFiniteNumber(inputs.solar_wind_speed_kms)
                 ? inputs.solar_wind_speed_kms
                 : null,
-              imfBtNt: isFiniteNumber(inputs.imf_bt_nt) ? inputs.imf_bt_nt : null,
-              imfBzNt: isFiniteNumber(inputs.imf_bz_nt) ? inputs.imf_bz_nt : null,
+              imfBtNt: isFiniteNumber(inputs.imf_bt_nt)
+                ? inputs.imf_bt_nt
+                : null,
+              imfBzNt: isFiniteNumber(inputs.imf_bz_nt)
+                ? inputs.imf_bz_nt
+                : null,
             },
             effects: {
               telluricExcursion: textOrNull(effects.telluric_excursion),
@@ -536,7 +547,6 @@ const normalizeEffectsLedger = (rows) =>
         })
     : [];
 
-
 /** Quiet/control intervals: same measured fields, nothing-happened baseline. */
 const normalizeControlIntervals = (rows) =>
   Array.isArray(rows)
@@ -576,7 +586,11 @@ const normalizeResearchStatus = (research) => {
   return {
     asOfUtc: textOrNull(research.as_of_utc),
     mode: textOrNull(research.mode),
-    monitoringVariableTarget: Number.isInteger(research.monitoring_variable_target) ? research.monitoring_variable_target : null,
+    monitoringVariableTarget: Number.isInteger(
+      research.monitoring_variable_target,
+    )
+      ? research.monitoring_variable_target
+      : null,
     causalChain: Array.isArray(research.causal_chain)
       ? research.causal_chain.filter((item) => typeof item === 'string')
       : [],
@@ -584,16 +598,38 @@ const normalizeResearchStatus = (research) => {
       ? research.physical_states.filter((item) => typeof item === 'string')
       : [],
     geology: {
-      mappedZones: Number.isInteger(geology.mapped_zones) ? geology.mapped_zones : null,
-      zonePolygons: Number.isInteger(geology.zone_polygons) ? geology.zone_polygons : null,
-      substrateRows: Number.isInteger(geology.substrate_rows) ? geology.substrate_rows : null,
-      gemFeaturesDeclared: Number.isInteger(geology.gem_features_declared) ? geology.gem_features_declared : null,
-      gemFeaturesCommitted: Number.isInteger(geology.gem_features_committed) ? geology.gem_features_committed : null,
-      gemPartsCommitted: Number.isInteger(geology.gem_parts_committed) ? geology.gem_parts_committed : null,
-      gemPartsExpected: Number.isInteger(geology.gem_parts_expected) ? geology.gem_parts_expected : null,
-      upperLayerMiles: isFiniteNumber(geology.upper_layer_miles) ? geology.upper_layer_miles : null,
-      deepPlateHypothesisCount: Number.isInteger(geology.deep_plate_hypothesis_count) ? geology.deep_plate_hypothesis_count : null,
-      deepPlateHypothesisStatus: textOrNull(geology.deep_plate_hypothesis_status),
+      mappedZones: Number.isInteger(geology.mapped_zones)
+        ? geology.mapped_zones
+        : null,
+      zonePolygons: Number.isInteger(geology.zone_polygons)
+        ? geology.zone_polygons
+        : null,
+      substrateRows: Number.isInteger(geology.substrate_rows)
+        ? geology.substrate_rows
+        : null,
+      gemFeaturesDeclared: Number.isInteger(geology.gem_features_declared)
+        ? geology.gem_features_declared
+        : null,
+      gemFeaturesCommitted: Number.isInteger(geology.gem_features_committed)
+        ? geology.gem_features_committed
+        : null,
+      gemPartsCommitted: Number.isInteger(geology.gem_parts_committed)
+        ? geology.gem_parts_committed
+        : null,
+      gemPartsExpected: Number.isInteger(geology.gem_parts_expected)
+        ? geology.gem_parts_expected
+        : null,
+      upperLayerMiles: isFiniteNumber(geology.upper_layer_miles)
+        ? geology.upper_layer_miles
+        : null,
+      deepPlateHypothesisCount: Number.isInteger(
+        geology.deep_plate_hypothesis_count,
+      )
+        ? geology.deep_plate_hypothesis_count
+        : null,
+      deepPlateHypothesisStatus: textOrNull(
+        geology.deep_plate_hypothesis_status,
+      ),
     },
     workstreams: Array.isArray(research.workstreams)
       ? research.workstreams
@@ -617,11 +653,17 @@ const normalizeResearchStatus = (research) => {
     latestCheck: {
       checkedUtc: textOrNull(latest.checked_utc),
       source: textOrNull(latest.source),
-      density: isFiniteNumber(latest.density_p_cm3) ? latest.density_p_cm3 : null,
+      density: isFiniteNumber(latest.density_p_cm3)
+        ? latest.density_p_cm3
+        : null,
       kp: isFiniteNumber(latest.kp) ? latest.kp : null,
       imfBtNt: isFiniteNumber(latest.imf_bt_nt) ? latest.imf_bt_nt : null,
-      imfBzGsmNt: isFiniteNumber(latest.imf_bz_gsm_nt) ? latest.imf_bz_gsm_nt : null,
-      xrayFlux: isFiniteNumber(latest.xray_flux_w_m2) ? latest.xray_flux_w_m2 : null,
+      imfBzGsmNt: isFiniteNumber(latest.imf_bz_gsm_nt)
+        ? latest.imf_bz_gsm_nt
+        : null,
+      xrayFlux: isFiniteNumber(latest.xray_flux_w_m2)
+        ? latest.xray_flux_w_m2
+        : null,
       radioStatus: textOrNull(latest.radio_status),
       schumannStatus: textOrNull(latest.schumann_status),
       note: textOrNull(latest.note),
@@ -645,7 +687,11 @@ export function normalizeOdinSnapshot(payload) {
   const knownPoints = normalizePoints(payload.known_points);
   const crossPoints = normalizePoints(payload.cross_points);
   const v2Nodes = normalizePoints(payload.v2_nodes);
-  if (knownPoints.length !== 12 || crossPoints.length !== 20 || v2Nodes.length !== 4)
+  if (
+    knownPoints.length !== 12 ||
+    crossPoints.length !== 20 ||
+    v2Nodes.length !== 4
+  )
     return null;
   const axisMeridian = isFiniteNumber(payload.axis_meridian)
     ? payload.axis_meridian
@@ -694,13 +740,13 @@ export function normalizeOdinSnapshot(payload) {
           ? live.flux_class
           : fluxClass(isFiniteNumber(live.flux) ? live.flux : null),
       kp: isFiniteNumber(live.kp) ? live.kp : null,
-      kpEstimated: isFiniteNumber(live.kp_estimated)
-        ? live.kp_estimated
-        : null,
+      kpEstimated: isFiniteNumber(live.kp_estimated) ? live.kp_estimated : null,
       // Density is a recorded variable only — no threshold, no
       // charging/dissipating verdict. Collector states pass through;
       // otherwise RECORDING when a density is present, UNKNOWN when not.
-      status: ['RECORDING', 'STALE', 'UNAVAILABLE', 'PARTIAL'].includes(live.status)
+      status: ['RECORDING', 'STALE', 'UNAVAILABLE', 'PARTIAL'].includes(
+        live.status,
+      )
         ? live.status
         : density === null
           ? 'UNKNOWN'
@@ -708,18 +754,20 @@ export function normalizeOdinSnapshot(payload) {
       lagMinutes: adjustLag(lag, absorption),
       densityObservedUtc: textOrNull(live.density_observed_utc),
       windSourceStatus: textOrNull(live.wind_source_status),
-      windAgeMinutes: isFiniteNumber(live.wind_age_minutes) ? live.wind_age_minutes : null,
+      windAgeMinutes: isFiniteNumber(live.wind_age_minutes)
+        ? live.wind_age_minutes
+        : null,
       kpObservedUtc: textOrNull(live.kp_observed_utc),
       fluxObservedUtc: textOrNull(live.flux_observed_utc),
       imfObservedUtc: textOrNull(live.imf_observed_utc),
       imfSourceStatus: textOrNull(live.imf_source_status),
-      imfAgeMinutes: isFiniteNumber(live.imf_age_minutes) ? live.imf_age_minutes : null,
+      imfAgeMinutes: isFiniteNumber(live.imf_age_minutes)
+        ? live.imf_age_minutes
+        : null,
       fetchedUtc: textOrNull(live.fetched_utc),
-      g1Window:
-        typeof live.g1_window === 'string' ? live.g1_window : '',
+      g1Window: typeof live.g1_window === 'string' ? live.g1_window : '',
       notes: typeof live.notes === 'string' ? live.notes : '',
-      updatedUtc:
-        typeof live.updated_utc === 'string' ? live.updated_utc : '',
+      updatedUtc: typeof live.updated_utc === 'string' ? live.updated_utc : '',
     },
     ground: {
       telluricMvPerKm: isFiniteNumber(ground.telluric_mV_per_km)
@@ -753,8 +801,7 @@ export function odinStatusLine(snapshot) {
   if (!snapshot) return 'Odin data unavailable';
   const live = snapshot.live;
   const verdict = corridorVerdict(snapshot);
-  const density =
-    live.density === null ? '—' : `${live.density} p/cm³`;
+  const density = live.density === null ? '—' : `${live.density} p/cm³`;
   const lag =
     live.lagMinutes === null
       ? 'lag estimate unavailable'

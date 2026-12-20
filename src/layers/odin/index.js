@@ -127,11 +127,9 @@ function flagRingItem(flag, entryIndex, flagIndex) {
 /** The Direct corridor as a ground band between its two longitudes. */
 function corridorBandItem(lonMin, lonMax) {
   const ring = [];
-  for (let lat = -89; lat <= 89; lat += 10)
-    ring.push({ lon: lonMin, lat });
+  for (let lat = -89; lat <= 89; lat += 10) ring.push({ lon: lonMin, lat });
   ring.push({ lon: lonMin, lat: 89 });
-  for (let lat = 89; lat >= -89; lat -= 10)
-    ring.push({ lon: lonMax, lat });
+  for (let lat = 89; lat >= -89; lat -= 10) ring.push({ lon: lonMax, lat });
   ring.push({ lon: lonMax, lat: -89 });
   return {
     id: 'odin-corridor',
@@ -237,10 +235,20 @@ export function createOdinLayer({
       live.lagMinutes === null
         ? 'Lag estimate unavailable (no density recorded)'
         : `Lag estimate 1450/Np: ${live.lagMinutes.toFixed(1)} min (${(live.lagMinutes / 1440).toFixed(2)} d) — recorded value, not an activation claim`,
-      live.densityObservedUtc ? `Np observed ${live.densityObservedUtc}` : 'Np observation time —',
-      live.windSourceStatus ? `Solar-wind feed: ${live.windSourceStatus}${live.windAgeMinutes !== null ? ` · age ${live.windAgeMinutes} min` : ''}` : 'Solar-wind feed freshness —',
-      live.imfSourceStatus ? `IMF feed: ${live.imfSourceStatus}${live.imfAgeMinutes !== null ? ` · age ${live.imfAgeMinutes} min` : ''}` : 'IMF feed freshness —',
-      live.fetchedUtc ? `Fetched ${live.fetchedUtc}` : live.updatedUtc ? `Snapshot updated ${live.updatedUtc}` : 'Snapshot fetch time —',
+      live.densityObservedUtc
+        ? `Np observed ${live.densityObservedUtc}`
+        : 'Np observation time —',
+      live.windSourceStatus
+        ? `Solar-wind feed: ${live.windSourceStatus}${live.windAgeMinutes !== null ? ` · age ${live.windAgeMinutes} min` : ''}`
+        : 'Solar-wind feed freshness —',
+      live.imfSourceStatus
+        ? `IMF feed: ${live.imfSourceStatus}${live.imfAgeMinutes !== null ? ` · age ${live.imfAgeMinutes} min` : ''}`
+        : 'IMF feed freshness —',
+      live.fetchedUtc
+        ? `Fetched ${live.fetchedUtc}`
+        : live.updatedUtc
+          ? `Snapshot updated ${live.updatedUtc}`
+          : 'Snapshot fetch time —',
       `Corridor geometry label ${verdict.adjusted} (axis deviation ${verdict.deviation.toFixed(2)}°; not a measured effect)`,
     ];
     if (snapshot.zones?.length)
@@ -249,11 +257,14 @@ export function createOdinLayer({
       const shock = snapshot.shock;
       lines.push(
         `Shock/Type II: ${shock.event ?? '—'} · present ${
-          shock.typeIiPresent === null ? '?' : shock.typeIiPresent ? 'yes' : 'no'
+          shock.typeIiPresent === null
+            ? '?'
+            : shock.typeIiPresent
+              ? 'yes'
+              : 'no'
         }${shock.shockVelocityKms ? ` · ${shock.shockVelocityKms} km/s` : ''}`,
       );
-      if (shock.radioBeginUtc)
-        lines.push(`Radio begin ${shock.radioBeginUtc}`);
+      if (shock.radioBeginUtc) lines.push(`Radio begin ${shock.radioBeginUtc}`);
       if (shock.direction) lines.push(`Direction: ${shock.direction}`);
     }
     if (snapshot.chargeTime) {
@@ -334,27 +345,40 @@ export function createOdinLayer({
       lines.push('— Current research state (descriptive; no rule changes) —');
       if (research.mode) lines.push(research.mode);
       if (research.monitoringVariableTarget !== null)
-        lines.push(`Monitoring inventory target: ${research.monitoringVariableTarget} variables across solar, IMF, transit, EMF, ionosphere, ground, geology, weather and response layers.`);
+        lines.push(
+          `Monitoring inventory target: ${research.monitoringVariableTarget} variables across solar, IMF, transit, EMF, ionosphere, ground, geology, weather and response layers.`,
+        );
       if (research.causalChain.length)
         lines.push(`Working sequence: ${research.causalChain.join(' → ')}`);
       if (research.physicalStates.length)
-        lines.push(`Physical-state tracking: ${research.physicalStates.join(' · ')}`);
+        lines.push(
+          `Physical-state tracking: ${research.physicalStates.join(' · ')}`,
+        );
       if (geology.mappedZones !== null)
-        lines.push(`Geology map: ${geology.mappedZones} zones · ${geology.zonePolygons ?? '—'} polygons · ${geology.substrateRows ?? '—'} substrate rows`);
+        lines.push(
+          `Geology map: ${geology.mappedZones} zones · ${geology.zonePolygons ?? '—'} polygons · ${geology.substrateRows ?? '—'} substrate rows`,
+        );
       if (geology.gemFeaturesDeclared !== null)
-        lines.push(`GEM fault inventory: ${geology.gemFeaturesCommitted ?? '—'}/${geology.gemFeaturesDeclared} features currently committed (${geology.gemPartsCommitted ?? '—'}/${geology.gemPartsExpected ?? '—'} parts)`);
+        lines.push(
+          `GEM fault inventory: ${geology.gemFeaturesCommitted ?? '—'}/${geology.gemFeaturesDeclared} features currently committed (${geology.gemPartsCommitted ?? '—'}/${geology.gemPartsExpected ?? '—'} parts)`,
+        );
       if (geology.upperLayerMiles !== null)
-        lines.push(`Depth framework: surface to ~${geology.upperLayerMiles} mi = mapped fault/fracture/substrate complexity; deeper seven-plate idea remains ${geology.deepPlateHypothesisStatus ?? 'hypothesis'}`);
+        lines.push(
+          `Depth framework: surface to ~${geology.upperLayerMiles} mi = mapped fault/fracture/substrate complexity; deeper seven-plate idea remains ${geology.deepPlateHypothesisStatus ?? 'hypothesis'}`,
+        );
       if (research.workstreams.length) {
-        lines.push('— Research workstreams (read-only; separate from live observations) —');
-        const badge = (status) => ({
-          active: '🟢 ACTIVE',
-          evidence: '🔵 EVIDENCE COLLECTED',
-          verify: '🟡 NEEDS VERIFICATION',
-          blocked: '🔴 BLOCKED / AWAITING SOURCE',
-          queued: '⚪ QUEUED',
-          protected: '🔒 PROTECTED / UNCHANGED',
-        }[status] ?? '⚪ STATUS UNSET');
+        lines.push(
+          '— Research workstreams (read-only; separate from live observations) —',
+        );
+        const badge = (status) =>
+          ({
+            active: '🟢 ACTIVE',
+            evidence: '🔵 EVIDENCE COLLECTED',
+            verify: '🟡 NEEDS VERIFICATION',
+            blocked: '🔴 BLOCKED / AWAITING SOURCE',
+            queued: '⚪ QUEUED',
+            protected: '🔒 PROTECTED / UNCHANGED',
+          })[status] ?? '⚪ STATUS UNSET';
         for (const item of research.workstreams) {
           lines.push(`${badge(item.status)} · ${item.name}`);
           if (item.detail) lines.push(item.detail);
@@ -362,13 +386,21 @@ export function createOdinLayer({
         }
       }
       for (const item of research.monitoring)
-        lines.push(`${item.name}: ${item.status ?? 'status unknown'} · ${item.detail ?? ''}`);
+        lines.push(
+          `${item.name}: ${item.status ?? 'status unknown'} · ${item.detail ?? ''}`,
+        );
       const check = research.latestCheck;
       if (check.checkedUtc) {
-        lines.push(`Latest reported check ${check.checkedUtc} (${check.source ?? 'source unknown'}): Np ${check.density ?? '—'} p/cm³ · Kp ${check.kp ?? '—'} · Bt ${check.imfBtNt ?? '—'} nT · Bz GSM ${check.imfBzGsmNt ?? '—'} nT`);
+        lines.push(
+          `Latest reported check ${check.checkedUtc} (${check.source ?? 'source unknown'}): Np ${check.density ?? '—'} p/cm³ · Kp ${check.kp ?? '—'} · Bt ${check.imfBtNt ?? '—'} nT · Bz GSM ${check.imfBzGsmNt ?? '—'} nT`,
+        );
         if (check.radioStatus) lines.push(`Radio: ${check.radioStatus}`);
-        if (check.xrayFlux !== null) lines.push(`GOES X-ray flux at reported check: ${check.xrayFlux} W/m² (class is side metadata)`);
-        if (check.schumannStatus) lines.push(`Schumann: ${check.schumannStatus}`);
+        if (check.xrayFlux !== null)
+          lines.push(
+            `GOES X-ray flux at reported check: ${check.xrayFlux} W/m² (class is side metadata)`,
+          );
+        if (check.schumannStatus)
+          lines.push(`Schumann: ${check.schumannStatus}`);
         if (check.note) lines.push(check.note);
       }
       if (research.predictionSummary) lines.push(research.predictionSummary);
@@ -422,8 +454,7 @@ export function createOdinLayer({
   }
 
   function pickedPoint(hit) {
-    if (!hit || hit.surface || !_points || hit.set !== _points.id)
-      return null;
+    if (!hit || hit.surface || !_points || hit.set !== _points.id) return null;
     return pointOfPickId(hit.id);
   }
 
@@ -463,8 +494,7 @@ export function createOdinLayer({
     const had = _selectedId || _selectedCardId;
     _selectedId = null;
     _selectedCardId = null;
-    if (had)
-      overlayHost.setEntries(ODIN_CARD_SOURCE_ID, [], CARD_HOST_OPTIONS);
+    if (had) overlayHost.setEntries(ODIN_CARD_SOURCE_ID, [], CARD_HOST_OPTIONS);
   }
 
   function selectAndFocus(pickId) {
@@ -505,8 +535,7 @@ export function createOdinLayer({
       if (top) return;
       const hit = click.hit;
       const pickId = picking.resolvePickId(hit);
-      if (pickId && picking.isOwnedByOtherLayer(ODIN_LAYER_ID, pickId))
-        return;
+      if (pickId && picking.isOwnedByOtherLayer(ODIN_LAYER_ID, pickId)) return;
       const point = pickedPoint(hit);
       if (point) {
         _selectedId = point.id;
@@ -610,7 +639,9 @@ export function createOdinLayer({
             byId.set(id, { id, point, kind });
           });
         }
-        for (const [ci, cell] of (snapshot.movingSensors?.flags ?? []).entries())
+        for (const [ci, cell] of (
+          snapshot.movingSensors?.flags ?? []
+        ).entries())
           points.push({
             id: `odin-moving-cell:${ci}`,
             pos: fromDegrees(cell.lon, cell.lat, 0),
