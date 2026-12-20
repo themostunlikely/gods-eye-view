@@ -5267,10 +5267,6 @@
       "src/app/layers/militaryAwareness.js",
       "src/app/layers/militaryFlights.js",
       "src/app/layers/militaryInstallations.js",
-      "src/app/layers/odin.js",
-      "src/layers/odin/index.js",
-      "src/layers/odin/model.js",
-      "src/layers/odin/source.js",
       "src/app/layers/overlayHost.js",
       "src/app/layers/perimeters.js",
       "src/app/layers/radio.js",
@@ -7906,7 +7902,11 @@
       "src/ui/dataAge.js",
       "src/cockpitSubjects.js",
       "src/ui/ageTick.js",
-      "src/layers/flights/trackedCues.js"
+      "src/layers/flights/trackedCues.js",
+      "src/app/layers/odin.js",
+      "src/layers/odin/source.js",
+      "src/layers/odin/model.js",
+      "src/layers/odin/index.js"
     ],
     "external": [
       "@jtarrio/signals",
@@ -8897,7 +8897,9 @@
       "src/sources/proxyRows.js",
       "src/sources/reference.js",
       "src/sources/requestDeadline.js",
-      "src/sources/retryAfter.js"
+      "src/sources/retryAfter.js",
+      "src/layers/odin/source.js",
+      "src/layers/odin/model.js"
     ],
     "external": []
   },
