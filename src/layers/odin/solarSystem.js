@@ -6,7 +6,8 @@
  * Asteroids: J2000 osculating elements (MPC, rounded). Belts: schematic
  * asteroid (2.2-3.2 AU) and Kuiper (39-48 AU) rings. Positions are
  * geocentric directions; altitude is schematic log-distance so bodies
- * are visible around the globe, NOT to scale. Free/public data only.
+ * are visible around the globe, NOT to scale. ISS: live position from
+ * wheretheiss.at (free, no key), real altitude. Free/public data only.
  */
 const D2R = Math.PI / 180;
 // a[AU], e, I[deg], L[deg], ϖ[deg], Ω[deg] + rates/century
@@ -338,4 +339,39 @@ export function flareImpact(snapshot) {
       ? `${cls} flare — sunward side lit (visual only)`
       : 'No M/X flare in snapshot',
   };
+}
+
+/** ISS live position (visual only). Free/public, no key: wheretheiss.at. */
+export const ISS_API_URL = 'https://api.wheretheiss.at/v1/satellites/25544';
+export function parseIssPosition(json) {
+  const lat = Number(json?.latitude),
+    lon = Number(json?.longitude),
+    altitudeKm = Number(json?.altitude),
+    velocityKmh = Number(json?.velocity),
+    timestamp = Number(json?.timestamp);
+  if (
+    !Number.isFinite(lat) ||
+    Math.abs(lat) > 90 ||
+    !Number.isFinite(lon) ||
+    Math.abs(lon) > 180 ||
+    !Number.isFinite(altitudeKm) ||
+    altitudeKm <= 0
+  )
+    return null;
+  return {
+    name: 'ISS',
+    kind: 'iss',
+    color: '#ff00ff',
+    pixelSize: 12,
+    lat,
+    lon,
+    altitudeKm,
+    velocityKmh: Number.isFinite(velocityKmh) ? velocityKmh : null,
+    timestamp: Number.isFinite(timestamp) ? timestamp : null,
+  };
+}
+export async function fetchIssPosition(fetchImpl = fetch, signal) {
+  const res = await fetchImpl(ISS_API_URL, { signal });
+  if (!res.ok) return null;
+  return parseIssPosition(await res.json());
 }

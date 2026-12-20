@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { solarSystemBodies, solarSystemBelts, flareImpact, schematicAltitudeM } from './solarSystem.js';
+import { solarSystemBodies, solarSystemBelts, flareImpact, schematicAltitudeM, parseIssPosition } from './solarSystem.js';
 test('bodies: sun moon 7 planets 6 asteroids, sane ranges', () => {
   const b = solarSystemBodies(new Date('2026-12-20T12:00:00Z'));
   assert.equal(b.length, 15);
@@ -28,4 +28,14 @@ test('belts: asteroid inside Jupiter, Kuiper beyond Neptune', () => {
   assert.ok(Math.min(...ast) > 1 && Math.max(...ast) < 4.5);
   const kui = belts[1].points.map((p) => p.distanceAu);
   assert.ok(Math.min(...kui) > 35 && Math.max(...kui) < 52);
+});
+
+test('iss: parse live position, reject junk', () => {
+  const iss = parseIssPosition({ latitude: -9.99, longitude: 71.04, altitude: 423.98, velocity: 27558.4, timestamp: 1797793938 });
+  assert.equal(iss.name, 'ISS');
+  assert.ok(Math.abs(iss.lat + 9.99) < 0.01);
+  assert.ok(iss.altitudeKm > 400 && iss.altitudeKm < 450);
+  assert.equal(parseIssPosition({ latitude: 999, longitude: 0, altitude: 420 }), null);
+  assert.equal(parseIssPosition(null), null);
+  assert.equal(parseIssPosition({}), null);
 });

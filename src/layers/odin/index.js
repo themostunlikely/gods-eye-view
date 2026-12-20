@@ -20,6 +20,7 @@ export { createOdinSource } from './source.js';
 import {
   solarSystemBodies,
   solarSystemBelts,
+  fetchIssPosition,
   flareImpact,
   schematicAltitudeM,
 } from './solarSystem.js';
@@ -625,7 +626,10 @@ export function createOdinLayer({
       const request = new AbortController();
       _request = request;
       try {
-        const snapshot = await source.getSnapshot({ signal: request.signal });
+        const [snapshot, iss] = await Promise.all([
+          source.getSnapshot({ signal: request.signal }),
+          fetchIssPosition(fetch, request.signal).catch(() => null),
+        ]);
         if (request.signal.aborted || _request !== request || !_enabled)
           return false;
         _snapshot = snapshot;
@@ -682,6 +686,35 @@ export function createOdinLayer({
                 : body.name,
             accent: body.color,
             priority: body.kind === 'sun' ? 5000 : 1500,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: false,
+            terrainOcclusion: false,
+            gapPx: 15,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
+        if (iss) {
+          const alt = Math.round(iss.altitudeKm * 1000);
+          points.push({
+            id: 'odin-body:ISS',
+            pos: fromDegrees(iss.lon, iss.lat, alt),
+            pixelSize: iss.pixelSize,
+            color: hexColor(iss.color, 0.95),
+            outlineColor: hexColor('#ffffff', 0.9),
+            outlineWidth: 1,
+            meta: { layerId: ODIN_LAYER_ID, kind: iss.kind, index: bodies.length },
+          });
+          labels.push({
+            id: 'odin-body:ISS',
+            position: fromDegrees(iss.lon, iss.lat, alt),
+            variant: 'label',
+            title: `ISS · ${Math.round(iss.altitudeKm)} km`,
+            accent: iss.color,
+            priority: 2500,
             collisionGroup: 'ambient-label',
             paintLane: 'ambient-label',
             interactive: false,
