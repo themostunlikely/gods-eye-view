@@ -6,6 +6,8 @@ import {
   flareImpact,
   schematicAltitudeM,
   parseIssPosition,
+  SUN_DISPLAY_ALTITUDE_M,
+  SUN_DISPLAY_PIXEL_SIZE,
 } from './solarSystem.js';
 test('bodies: sun moon 7 planets 6 asteroids, sane ranges', () => {
   const b = solarSystemBodies(new Date('2026-12-20T12:00:00Z'));
@@ -14,6 +16,12 @@ test('bodies: sun moon 7 planets 6 asteroids, sane ranges', () => {
   const sun = b[0]; assert.ok(Math.abs(sun.distanceAu - 1) < 0.02);
   assert.ok(Math.abs(sun.lat + 23.4) < 1.5, `Dec solstice sun lat ${sun.lat}`);
   assert.ok(b.find(x=>x.name==='Moon').distanceAu < 0.01);
+  // Sun drawn bigger/further out (schematic), coronal-hole scale noted
+  assert.equal(sun.pixelSize, SUN_DISPLAY_PIXEL_SIZE);
+  assert.ok(sun.pixelSize > Math.max(...b.slice(1).map(x=>x.pixelSize)) * 2);
+  assert.equal(sun.displayAltitudeM, SUN_DISPLAY_ALTITUDE_M);
+  assert.ok(sun.displayAltitudeM > schematicAltitudeM(sun.distanceAu));
+  assert.match(sun.scaleNote, /coronal holes.*Earth/);
 });
 test('flare impact only M/X', () => {
   assert.equal(flareImpact({live:{fluxClass:'M2.1'}}).active, true);
