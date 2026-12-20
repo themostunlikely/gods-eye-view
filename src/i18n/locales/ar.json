@@ -106,6 +106,7 @@
     "other": "{count} مجموعة CelesTrak غير متاحة"
   },
   "Odin source unavailable": "مصدر Odin غير متاح",
+  "Odin Grid": "شبكة أودين",
   "{count} cities with mapped cameras — click one to fly in": {
     "zero": "{count} مدينة بها كاميرات مرسومة على الخريطة — انقر على إحداها للانتقال إليها",
     "one": "مدينة واحدة بها كاميرات مرسومة على الخريطة ({count}) — انقر عليها للانتقال إليها",

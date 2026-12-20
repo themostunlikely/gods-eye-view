@@ -102,6 +102,7 @@
     "other": "{count} Datensätze"
   },
   "Odin source unavailable": "Odin-Quelle nicht verfügbar",
+  "Odin Grid": "Odin-Raster",
   "{count} duplicate mappings merged": {
     "one": "{count} Duplikat zusammengeführt",
     "other": "{count} Duplikate zusammengeführt"

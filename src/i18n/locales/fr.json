@@ -102,6 +102,7 @@
     "other": "{count} contacts dans le cadre"
   },
   "Odin source unavailable": "Source Odin indisponible",
+  "Odin Grid": "Grille d'Odin",
   "{count} data layers could not be cleared": {
     "one": "{count} couche de données n'a pas pu être effacée",
     "many": "{count} de couches de données n'ont pas pu être effacées",

@@ -102,6 +102,7 @@
     "other": "{count} contactos en el encuadre"
   },
   "Odin source unavailable": "Fuente de Odin no disponible",
+  "Odin Grid": "Cuadrícula de Odin",
   "{count} data layers could not be cleared": {
     "one": "No se pudo limpiar {count} capa de datos",
     "many": "No se pudieron limpiar {count} de capas de datos",
