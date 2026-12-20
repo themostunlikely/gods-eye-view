@@ -666,7 +666,8 @@ export function createOdinLayer({
         const bodies = solarSystemBodies(new Date());
         const flare = flareImpact(snapshot);
         for (const [bi, body] of bodies.entries()) {
-          const alt = schematicAltitudeM(body.distanceAu);
+          const alt =
+            body.displayAltitudeM ?? schematicAltitudeM(body.distanceAu);
           points.push({
             id: `odin-body:${body.name}`,
             pos: fromDegrees(body.lon, body.lat, alt),
@@ -681,9 +682,11 @@ export function createOdinLayer({
             position: fromDegrees(body.lon, body.lat, alt),
             variant: 'label',
             title:
-              // i18n-ignore: proper name (Sun) plus flare class, not translated
-              body.kind === 'sun' && flare.active
-                ? `☀ Sun · ${flare.flareClass} flare`
+              // i18n-ignore: proper name (Sun), flare class, scale note
+              body.kind === 'sun'
+                ? flare.active
+                  ? `☀ Sun · ${flare.flareClass} flare · ${body.scaleNote}`
+                  : `☀ Sun · ${body.scaleNote}`
                 : body.name,
             accent: body.color,
             priority: body.kind === 'sun' ? 5000 : 1500,
@@ -773,7 +776,11 @@ export function createOdinLayer({
           {
             id: 'odin-sun-beam',
             positions: [
-              fromDegrees(sun.lon, sun.lat, schematicAltitudeM(sun.distanceAu)),
+              fromDegrees(
+                sun.lon,
+                sun.lat,
+                sun.displayAltitudeM ?? schematicAltitudeM(sun.distanceAu),
+              ),
               fromDegrees(sun.lon, sun.lat, 0),
             ],
             widthPx: flare.active ? 5 : 2,

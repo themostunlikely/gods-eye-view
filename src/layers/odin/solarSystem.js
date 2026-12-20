@@ -213,6 +213,15 @@ export function directionOf(vec, date) {
 }
 export const schematicAltitudeM = (au) =>
   Math.round(400000 + 3500000 * Math.log10(1 + Math.max(au, 0.002) * 20));
+/**
+ * Sun display override (schematic, NOT to scale): drawn bigger and
+ * further out than the 1 AU log-distance altitude so it reads as the
+ * Sun, not another planet dot. Scale context: coronal holes and large
+ * sunspot groups can be Earth-size or much larger.
+ */
+export const SUN_DISPLAY_PIXEL_SIZE = 72;
+export const SUN_DISPLAY_ALTITUDE_M = 8000000;
+export const SUN_SCALE_NOTE = 'coronal holes \u2265 Earth-size';
 /** All bodies at date: Sun, Moon, planets (geocentric), asteroids. */
 export function solarSystemBodies(date = new Date()) {
   const jd = date.getTime() / 86400000 + 2440587.5,
@@ -227,7 +236,9 @@ export function solarSystemBodies(date = new Date()) {
     name: 'Sun',
     kind: 'sun',
     color: '#ffe600',
-    pixelSize: 26,
+    pixelSize: SUN_DISPLAY_PIXEL_SIZE,
+    displayAltitudeM: SUN_DISPLAY_ALTITUDE_M,
+    scaleNote: SUN_SCALE_NOTE,
     ...sunDir,
   });
   // Moon (Meeus low precision, geocentric ecliptic lon/lat)
