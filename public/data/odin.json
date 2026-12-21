@@ -117,7 +117,7 @@
       "name": "Ran"
     }
   ],
-  "description": "Jason's Odin-SCPM grid: a 30-sided (icosahedron) grid on Earth itself — 12 known points plus 20 cross points — with a solar-charging rule and a ground-absorption extension. The stream hits the entire sun-facing side at once; the Direct corridor is where the effect concentrates, not where the stream lands.",
+  "description": "Jason's Odin-SCPM grid: a 30-sided (icosahedron) grid on Earth itself \u2014 12 known points plus 20 cross points \u2014 with a solar-charging rule and a ground-absorption extension. The stream hits the entire sun-facing side at once; the Direct corridor is where the effect concentrates, not where the stream lands.",
   "direct_corridor": {
     "lon_max": -119.3,
     "lon_min": -121.7,
@@ -228,10 +228,10 @@
       "label": "Layer 5"
     }
   ],
-  "layers_note": "Schematic display only — the 5 radial layers are drawn as rings for reference and do not change any model calculation.",
+  "layers_note": "Schematic display only \u2014 the 5 radial layers are drawn as rings for reference and do not change any model calculation.",
   "live": {
     "density": 1.63,
-    "flux": 1.7372926208736317e-7,
+    "flux": 1.7372926208736317e-07,
     "flux_class": "B1.7",
     "kp": 1,
     "kp_estimated": 0.67,
@@ -1312,7 +1312,7 @@
   ],
   "zones": [
     {
-      "name": "Mu — Vanuatu",
+      "name": "Mu \u2014 Vanuatu",
       "polygons": [
         [
           [
@@ -1485,7 +1485,7 @@
       ]
     },
     {
-      "name": "Mu — Japan active",
+      "name": "Mu \u2014 Japan active",
       "polygons": [
         [
           [
@@ -1718,7 +1718,7 @@
       ]
     },
     {
-      "name": "Mu — Japan Sea",
+      "name": "Mu \u2014 Japan Sea",
       "polygons": [
         [
           [
@@ -1841,7 +1841,7 @@
       ]
     },
     {
-      "name": "Mu — NZ Hikurangi",
+      "name": "Mu \u2014 NZ Hikurangi",
       "polygons": [
         [
           [
@@ -2160,7 +2160,7 @@
       ]
     },
     {
-      "name": "Mu — Mayon",
+      "name": "Mu \u2014 Mayon",
       "polygons": [
         [
           [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "name": "Mu — Kilauea",
+      "name": "Mu \u2014 Kilauea",
       "polygons": [
         [
           [
@@ -2460,7 +2460,7 @@
       ]
     },
     {
-      "name": "Mu — Japan quiet",
+      "name": "Mu \u2014 Japan quiet",
       "polygons": [
         [
           [
@@ -3175,7 +3175,7 @@
       ]
     },
     {
-      "name": "Aleutian–Alaska arc",
+      "name": "Aleutian\u2013Alaska arc",
       "polygons": [
         [
           [
@@ -4896,7 +4896,7 @@
       ]
     },
     {
-      "name": "Alpine–Himalayan belt",
+      "name": "Alpine\u2013Himalayan belt",
       "polygons": [
         [
           [
@@ -7582,7 +7582,7 @@
       ]
     },
     {
-      "name": "Sunda–Java arc",
+      "name": "Sunda\u2013Java arc",
       "polygons": [
         [
           [
@@ -9200,7 +9200,7 @@
       ]
     },
     {
-      "name": "Tonga–Kermadec arc",
+      "name": "Tonga\u2013Kermadec arc",
       "polygons": [
         [
           [
@@ -9775,7 +9775,7 @@
       "recorded_utc": "2026-12-12T02:18Z",
       "status": "measuring",
       "inputs": {
-        "flare_peak_flux": 0.00000970520432019839,
+        "flare_peak_flux": 9.70520432019839e-06,
         "flare_peak_class": "C9.7",
         "flare_begin_utc": "2026-12-12T00:08Z",
         "flare_peak_utc": "2026-12-12T00:35Z",
@@ -9878,7 +9878,7 @@
     ]
   },
   "moving_sensors": {
-    "generated_at": "2026-12-17T03:48:01.452006+00:00",
+    "generated_at": "2026-12-21T22:21:54.749509+00:00",
     "cadence": "daily (Jason 2026-12-16); between updates ages grow honestly",
     "proxy_only": true,
     "direct_telluric": false,
@@ -9888,18 +9888,25 @@
         "kind": "aircraft_density_cell",
         "lat": 12.5,
         "lon": 122.5,
-        "observed_at": "2026-12-17T03:47:47+00:00",
-        "age_hours": 0,
+        "cell": {
+          "lat_min": 10.0,
+          "lat_max": 15.0,
+          "lon_min": 120.0,
+          "lon_max": 125.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.01,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
-        "decay_weight": 0.9999,
+        "decay_weight": 0.9998,
         "values": {
-          "aircraft_count_in_cell": 32,
+          "aircraft_count_in_cell": 16,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 4114.527857142857,
-          "mean_velocity_ms": 131.83656249999999,
+          "mean_baro_altitude_m": 5999.018181818182,
+          "mean_velocity_ms": 129.004375,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:mayon",
@@ -9912,18 +9919,25 @@
         "kind": "aircraft_density_cell",
         "lat": 17.5,
         "lon": 122.5,
-        "observed_at": "2026-12-17T03:47:47+00:00",
-        "age_hours": 0,
+        "cell": {
+          "lat_min": 15.0,
+          "lat_max": 20.0,
+          "lon_min": 120.0,
+          "lon_max": 125.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.01,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
-        "decay_weight": 0.9999,
+        "decay_weight": 0.9998,
         "values": {
-          "aircraft_count_in_cell": 6,
+          "aircraft_count_in_cell": 2,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 6960.87,
-          "mean_velocity_ms": 212.15,
+          "mean_baro_altitude_m": 5905.5,
+          "mean_velocity_ms": 158.48499999999999,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:mayon",
@@ -9936,18 +9950,56 @@
         "kind": "aircraft_density_cell",
         "lat": 27.5,
         "lon": -97.5,
-        "observed_at": "2026-12-17T03:47:45+00:00",
-        "age_hours": 0,
+        "cell": {
+          "lat_min": 25.0,
+          "lat_max": 30.0,
+          "lon_min": -100.0,
+          "lon_max": -95.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 13,
+          "aircraft_count_in_cell": 25,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 1731.0100000000002,
-          "mean_velocity_ms": 80.46846153846153,
+          "mean_baro_altitude_m": 5416.826086956522,
+          "mean_velocity_ms": 114.9924,
+          "identifiers_stored": false
+        },
+        "source": "opensky_aggregated:texas",
+        "proxy": true,
+        "direct_telluric": false,
+        "label": "proxy observation - not a telluric measurement"
+      },
+      {
+        "platform_id": "aircraft_density:25:-105",
+        "kind": "aircraft_density_cell",
+        "lat": 27.5,
+        "lon": -102.5,
+        "cell": {
+          "lat_min": 25.0,
+          "lat_max": 30.0,
+          "lon_min": -105.0,
+          "lon_max": -100.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
+        "age_band": "fresh",
+        "color": "#FFFFFF",
+        "shape": "circle",
+        "size": 6,
+        "decay_weight": 0.9999,
+        "values": {
+          "aircraft_count_in_cell": 1,
+          "cell_deg": 5,
+          "mean_baro_altitude_m": 7315.2,
+          "mean_velocity_ms": 122.44,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:texas",
@@ -9960,18 +10012,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": -97.5,
-        "observed_at": "2026-12-17T03:47:45+00:00",
-        "age_hours": 0,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": -100.0,
+          "lon_max": -95.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 107,
+          "aircraft_count_in_cell": 185,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 4680.373333333333,
-          "mean_velocity_ms": 99.8903738317757,
+          "mean_baro_altitude_m": 4903.597852348993,
+          "mean_velocity_ms": 106.70664864864865,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:texas",
@@ -9984,18 +10043,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": -102.5,
-        "observed_at": "2026-12-17T03:47:45+00:00",
-        "age_hours": 0,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": -105.0,
+          "lon_max": -100.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 25,
+          "aircraft_count_in_cell": 31,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 9862.4136,
-          "mean_velocity_ms": 238.922,
+          "mean_baro_altitude_m": 9457.649032258065,
+          "mean_velocity_ms": 228.98096774193547,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:texas",
@@ -10008,18 +10074,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": -107.5,
-        "observed_at": "2026-12-17T03:47:45+00:00",
-        "age_hours": 0,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": -110.0,
+          "lon_max": -105.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 5,
+          "aircraft_count_in_cell": 8,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 9204.960000000001,
-          "mean_velocity_ms": 236.18400000000003,
+          "mean_baro_altitude_m": 8073.389999999999,
+          "mean_velocity_ms": 202.305,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:texas",
@@ -10032,18 +10105,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": 127.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": 125.0,
+          "lon_max": 130.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 6,
+          "aircraft_count_in_cell": 4,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 7927.34,
-          "mean_velocity_ms": 203.88333333333333,
+          "mean_baro_altitude_m": 8782.05,
+          "mean_velocity_ms": 230.9,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10056,18 +10136,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": 132.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": 130.0,
+          "lon_max": 135.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 62,
+          "aircraft_count_in_cell": 25,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 7490.828709677419,
-          "mean_velocity_ms": 192.30774193548388,
+          "mean_baro_altitude_m": 7209.434399999999,
+          "mean_velocity_ms": 209.23,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10080,18 +10167,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": 137.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": 135.0,
+          "lon_max": 140.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 61,
+          "aircraft_count_in_cell": 40,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 7774.271578947368,
-          "mean_velocity_ms": 183.38983606557377,
+          "mean_baro_altitude_m": 8065.389,
+          "mean_velocity_ms": 214.958,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10104,42 +10198,25 @@
         "kind": "aircraft_density_cell",
         "lat": 32.5,
         "lon": 142.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
-        "age_band": "fresh",
-        "color": "#FFFFFF",
-        "shape": "circle",
-        "size": 6,
-        "decay_weight": 0.9999,
-        "values": {
-          "aircraft_count_in_cell": 2,
-          "cell_deg": 5,
-          "mean_baro_altitude_m": 8328.66,
-          "mean_velocity_ms": 197.365,
-          "identifiers_stored": false
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": 140.0,
+          "lon_max": 145.0,
+          "cell_deg": 5
         },
-        "source": "opensky_aggregated:japan",
-        "proxy": true,
-        "direct_telluric": false,
-        "label": "proxy observation - not a telluric measurement"
-      },
-      {
-        "platform_id": "aircraft_density:35:125",
-        "kind": "aircraft_density_cell",
-        "lat": 37.5,
-        "lon": 127.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 3,
+          "aircraft_count_in_cell": 4,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 8343.9,
-          "mean_velocity_ms": 184.88,
+          "mean_baro_altitude_m": 6772.275,
+          "mean_velocity_ms": 255.34,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10152,18 +10229,25 @@
         "kind": "aircraft_density_cell",
         "lat": 37.5,
         "lon": 132.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "cell": {
+          "lat_min": 35.0,
+          "lat_max": 40.0,
+          "lon_min": 130.0,
+          "lon_max": 135.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 25,
+          "aircraft_count_in_cell": 7,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 11502.5424,
-          "mean_velocity_ms": 192.0356,
+          "mean_baro_altitude_m": 10009.414285714285,
+          "mean_velocity_ms": 260.38571428571424,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10176,18 +10260,25 @@
         "kind": "aircraft_density_cell",
         "lat": 37.5,
         "lon": 137.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "cell": {
+          "lat_min": 35.0,
+          "lat_max": 40.0,
+          "lon_min": 135.0,
+          "lon_max": 140.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 75,
+          "aircraft_count_in_cell": 45,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 8574.072380952382,
-          "mean_velocity_ms": 160.3144,
+          "mean_baro_altitude_m": 8416.946896551724,
+          "mean_velocity_ms": 128.77666666666667,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10200,18 +10291,25 @@
         "kind": "aircraft_density_cell",
         "lat": 37.5,
         "lon": 142.5,
-        "observed_at": "2026-12-17T03:47:43+00:00",
-        "age_hours": 0.01,
+        "cell": {
+          "lat_min": 35.0,
+          "lat_max": 40.0,
+          "lon_min": 140.0,
+          "lon_max": 145.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
         "decay_weight": 0.9999,
         "values": {
-          "aircraft_count_in_cell": 37,
+          "aircraft_count_in_cell": 19,
           "cell_deg": 5,
-          "mean_baro_altitude_m": 5018.384516129033,
-          "mean_velocity_ms": 137.57297297297296,
+          "mean_baro_altitude_m": 7893.733846153847,
+          "mean_velocity_ms": 146.34263157894736,
           "identifiers_stored": false
         },
         "source": "opensky_aggregated:japan",
@@ -10220,153 +10318,187 @@
         "label": "proxy observation - not a telluric measurement"
       },
       {
-        "platform_id": "drifter:300534060719650",
-        "kind": "drifter",
-        "lat": 14.882,
-        "lon": 126.281,
-        "observed_at": "2025-06-18T12:00:00+00:00",
-        "age_hours": 13119.8,
+        "platform_id": "drifter_density:10:125",
+        "kind": "drifter_density_cell",
+        "lat": 12.5,
+        "lon": 127.5,
+        "cell": {
+          "lat_min": 10.0,
+          "lat_max": 15.0,
+          "lon_min": 125.0,
+          "lon_max": 130.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2025-06-18",
+        "age_hours": 13234.37,
         "age_band": "expired",
         "color": "#FF00E5",
         "shape": "x",
         "size": 4,
-        "decay_weight": 0,
+        "decay_weight": 0.0,
         "values": {
-          "sst_c": 30.156
+          "drifter_count_in_cell": 1,
+          "cell_deg": 5,
+          "identifiers_stored": false,
+          "mean_sst_c": 30.156
         },
-        "source": "gdp_erddap_drifter_6hour_qc",
+        "source": "gdp_erddap_aggregated",
         "proxy": true,
         "direct_telluric": false,
         "label": "proxy observation - not a telluric measurement"
       },
       {
-        "platform_id": "drifter:300534061683110",
-        "kind": "drifter",
-        "lat": 17.174,
-        "lon": 125.113,
-        "observed_at": "2025-06-07T06:00:00+00:00",
-        "age_hours": 13389.8,
+        "platform_id": "drifter_density:15:125",
+        "kind": "drifter_density_cell",
+        "lat": 17.5,
+        "lon": 127.5,
+        "cell": {
+          "lat_min": 15.0,
+          "lat_max": 20.0,
+          "lon_min": 125.0,
+          "lon_max": 130.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2025-06-18",
+        "age_hours": 13234.37,
         "age_band": "expired",
         "color": "#FF00E5",
         "shape": "x",
         "size": 4,
-        "decay_weight": 0,
+        "decay_weight": 0.0,
         "values": {
-          "sst_c": 30.175
+          "drifter_count_in_cell": 2,
+          "cell_deg": 5,
+          "identifiers_stored": false,
+          "mean_sst_c": 29.937
         },
-        "source": "gdp_erddap_drifter_6hour_qc",
+        "source": "gdp_erddap_aggregated",
         "proxy": true,
         "direct_telluric": false,
         "label": "proxy observation - not a telluric measurement"
       },
       {
-        "platform_id": "drifter:300534063019410",
-        "kind": "drifter",
-        "lat": 19.807,
-        "lon": 131.414,
-        "observed_at": "2025-06-18T12:00:00+00:00",
-        "age_hours": 13119.8,
+        "platform_id": "drifter_density:15:130",
+        "kind": "drifter_density_cell",
+        "lat": 17.5,
+        "lon": 132.5,
+        "cell": {
+          "lat_min": 15.0,
+          "lat_max": 20.0,
+          "lon_min": 130.0,
+          "lon_max": 135.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2025-06-18",
+        "age_hours": 13234.37,
         "age_band": "expired",
         "color": "#FF00E5",
         "shape": "x",
         "size": 4,
-        "decay_weight": 0,
+        "decay_weight": 0.0,
         "values": {
-          "sst_c": 30.61
+          "drifter_count_in_cell": 1,
+          "cell_deg": 5,
+          "identifiers_stored": false,
+          "mean_sst_c": 30.61
         },
-        "source": "gdp_erddap_drifter_6hour_qc",
+        "source": "gdp_erddap_aggregated",
         "proxy": true,
         "direct_telluric": false,
         "label": "proxy observation - not a telluric measurement"
       },
       {
-        "platform_id": "drifter:300534064399290",
-        "kind": "drifter",
-        "lat": 19.453,
-        "lon": 126.424,
-        "observed_at": "2025-06-18T12:00:00+00:00",
-        "age_hours": 13119.8,
-        "age_band": "expired",
-        "color": "#FF00E5",
-        "shape": "x",
-        "size": 4,
-        "decay_weight": 0,
-        "values": {
-          "sst_c": 29.699
+        "platform_id": "metar_density:10:120",
+        "kind": "metar_density_cell",
+        "lat": 12.5,
+        "lon": 122.5,
+        "cell": {
+          "lat_min": 10.0,
+          "lat_max": 15.0,
+          "lon_min": 120.0,
+          "lon_max": 125.0,
+          "cell_deg": 5
         },
-        "source": "gdp_erddap_drifter_6hour_qc",
-        "proxy": true,
-        "direct_telluric": false,
-        "label": "proxy observation - not a telluric measurement"
-      },
-      {
-        "platform_id": "metar:KMAF",
-        "kind": "metar_station",
-        "lat": 31.9475,
-        "lon": -102.2086,
-        "observed_at": "2026-12-17T02:53:00+00:00",
-        "age_hours": 0.92,
+        "observed_date": "2026-12-21",
+        "age_hours": 0.37,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
-        "decay_weight": 0.9739,
+        "decay_weight": 0.9895,
         "values": {
-          "temp_c": 4.4,
-          "wind_dir_deg": 300,
-          "wind_speed_kt": 3,
-          "altim_hpa": 1026.2,
-          "raw": "METAR KMAF 170253Z 30003KT 10SM CLR 04/M14 A3030 RMK AO2 SLP252 T00441139 51038"
+          "metar_count_in_cell": 1,
+          "cell_deg": 5,
+          "identifiers_stored": false,
+          "mean_temp_c": 24.0,
+          "mean_wind_speed_kt": 3.0,
+          "mean_altim_hpa": 1013.0
         },
-        "source": "awc_metar",
+        "source": "awc_metar_aggregated",
         "proxy": true,
         "direct_telluric": false,
         "label": "proxy observation - not a telluric measurement"
       },
       {
-        "platform_id": "metar:RJTT",
-        "kind": "metar_station",
-        "lat": 35.553,
-        "lon": 139.781,
-        "observed_at": "2026-12-17T03:30:00+00:00",
-        "age_hours": 0.3,
+        "platform_id": "metar_density:30:-105",
+        "kind": "metar_density_cell",
+        "lat": 32.5,
+        "lon": -102.5,
+        "cell": {
+          "lat_min": 30.0,
+          "lat_max": 35.0,
+          "lon_min": -105.0,
+          "lon_max": -100.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.48,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
-        "decay_weight": 0.9914,
+        "decay_weight": 0.9862,
         "values": {
-          "temp_c": 7,
-          "wind_dir_deg": 330,
-          "wind_speed_kt": 5,
-          "altim_hpa": 1015,
-          "raw": "METAR RJTT 170330Z 33005KT 300V010 4000 RA BR FEW005 SCT008 BKN015 07/07 Q1015 TEMPO 3000 RA BR FEW005 BKN008"
+          "metar_count_in_cell": 1,
+          "cell_deg": 5,
+          "identifiers_stored": false,
+          "mean_temp_c": 23.3,
+          "mean_wind_speed_kt": 11.0,
+          "mean_altim_hpa": 1008.5
         },
-        "source": "awc_metar",
+        "source": "awc_metar_aggregated",
         "proxy": true,
         "direct_telluric": false,
         "label": "proxy observation - not a telluric measurement"
       },
       {
-        "platform_id": "metar:RPLL",
-        "kind": "metar_station",
-        "lat": 14.507,
-        "lon": 121.004,
-        "observed_at": "2026-12-17T03:00:00+00:00",
-        "age_hours": 0.8,
+        "platform_id": "metar_density:35:135",
+        "kind": "metar_density_cell",
+        "lat": 37.5,
+        "lon": 137.5,
+        "cell": {
+          "lat_min": 35.0,
+          "lat_max": 40.0,
+          "lon_min": 135.0,
+          "lon_max": 140.0,
+          "cell_deg": 5
+        },
+        "observed_date": "2026-12-21",
+        "age_hours": 0.37,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
         "size": 6,
-        "decay_weight": 0.9771,
+        "decay_weight": 0.9895,
         "values": {
-          "temp_c": 32,
-          "wind_dir_deg": 90,
-          "wind_speed_kt": 8,
-          "altim_hpa": 1014,
-          "raw": "METAR RPLL 170300Z 09008KT 050V130 9999 FEW025 32/22 Q1014 RMK A2994"
+          "metar_count_in_cell": 1,
+          "cell_deg": 5,
+          "identifiers_stored": false,
+          "mean_temp_c": 2.0,
+          "mean_wind_speed_kt": 9.0,
+          "mean_altim_hpa": 1029.0
         },
-        "source": "awc_metar",
+        "source": "awc_metar_aggregated",
         "proxy": true,
         "direct_telluric": false,
         "label": "proxy observation - not a telluric measurement"
@@ -10374,14 +10506,14 @@
     ],
     "coverage": {
       "cells_total": 648,
-      "cells_observed": 8,
-      "cells_no_data": 640
+      "cells_observed": 9,
+      "cells_no_data": 639
     }
   },
   "auto_imf_note": "Auto-IMF flag contract auto-imf-globe-flag/v1; frozen 3/10 display retired 2026-12-16 per Jason.",
   "research_status": {
     "as_of_utc": "2026-12-16T09:53:00Z",
-    "mode": "LIVE EXPERIMENTAL MODEL · updates with incoming observations and separately timestamped forecasts. Frozen Model 1 remains the static anchor and fallback; its 3/10 historical scoreboard is not modified.",
+    "mode": "LIVE EXPERIMENTAL MODEL \u00b7 updates with incoming observations and separately timestamped forecasts. Frozen Model 1 remains the static anchor and fallback; its 3/10 historical scoreboard is not modified.",
     "causal_chain": [
       "Solar plasma / IMF disturbance measured at L1",
       "Magnetosphere and ionosphere response",
@@ -10437,9 +10569,9 @@
         "detail": "BGS HAD/ESK/LER E-field source identified; direct feed is not wired into the globe. Magnetometers are not telluric-current measurements."
       },
       {
-        "name": "J = σE",
+        "name": "J = \u03c3E",
         "status": "modeled proxy only",
-        "detail": "SWPC EMTF 3-D modeled E-field with 50 Ω·m anchor and 10–200 Ω·m range; quality flags retained. Not a direct telluric measurement."
+        "detail": "SWPC EMTF 3-D modeled E-field with 50 \u03a9\u00b7m anchor and 10\u2013200 \u03a9\u00b7m range; quality flags retained. Not a direct telluric measurement."
       },
       {
         "name": "Ground magnetometers",
@@ -10449,7 +10581,7 @@
       {
         "name": "Schumann / ELF",
         "status": "Tomsk check available; globe feed not integrated",
-        "detail": "Latest handoff reports no narrow 24–26 Hz burst above baseline; retain as a separate atmospheric/ELF layer."
+        "detail": "Latest handoff reports no narrow 24\u201326 Hz burst above baseline; retain as a separate atmospheric/ELF layer."
       },
       {
         "name": "Weather / soil saturation",
@@ -10459,7 +10591,7 @@
       {
         "name": "Geology / substrate",
         "status": "research handoff received; integration in progress",
-        "detail": "18 mapped zones / 70 polygons and 24 substrate rows. Global GEM inventory declares 13,696 features, but only 6,848 features in parts 1–2 of 4 are currently committed."
+        "detail": "18 mapped zones / 70 polygons and 24 substrate rows. Global GEM inventory declares 13,696 features, but only 6,848 features in parts 1\u20132 of 4 are currently committed."
       },
       {
         "name": "Maritime / aviation",
@@ -10479,9 +10611,9 @@
       "kp": 1,
       "imf_bt_nt": 5.58,
       "imf_bz_gsm_nt": -4.75,
-      "xray_flux_w_m2": 2.4e-7,
+      "xray_flux_w_m2": 2.4e-07,
       "radio_status": "No new Type II/IV or sudden-impulse alert at this check.",
-      "schumann_status": "Tomsk: no narrow 24–26 Hz burst above baseline in the newest six-hour window.",
+      "schumann_status": "Tomsk: no narrow 24\u201326 Hz burst above baseline in the newest six-hour window.",
       "note": "This is a reported check time, not a verified per-field measurement timestamp. Values are not substituted into the raw live time series."
     },
     "prediction_summary": "Prediction ledger: Hugsknungr PRED-20261214-05 recorded HIT; PRED-20261214-03 and -04 missed; Jason PRED-20261214-01 missed on magnitude size. Other calls remain separately attributed and must be checked in reports/prediction-sheet.md. Running-model calls are not the frozen 3/10 scoreboard.",
@@ -10489,15 +10621,15 @@
       "Do not infer ground-current response directly from an IMF disturbance. Test the Earth-side EMF pulse and ground response as separate stages.",
       "Record every proton-density measurement as a variable only. Density threshold removed 2026-12-17: no number is an activation threshold until observed activation defines one.",
       "Charging, saturation, activation and dissipation are physical-state tracking labels, not hit/miss labels.",
-      "South America–Zealandia corridor and its proposed antipodal current node are awaiting Muse's detailed handoff and coordinate reconciliation; do not draw or merge an unverified line.",
-      "East Africa–Zealandia ridge observation is present in prior model memory; keep it distinct from the South America–Zealandia corridor.",
+      "South America\u2013Zealandia corridor and its proposed antipodal current node are awaiting Muse's detailed handoff and coordinate reconciliation; do not draw or merge an unverified line.",
+      "East Africa\u2013Zealandia ridge observation is present in prior model memory; keep it distinct from the South America\u2013Zealandia corridor.",
       "Upper fault/fracture mapping to approximately 75 miles is a working division. The proposed seven deeper plates remain a testable hypothesis.",
       "No geometry, formula, threshold, frozen score, historical record or prediction has been changed by this research-status layer."
     ],
     "monitoring_variable_target": 34,
     "workstreams": [
       {
-        "name": "ODIN-E01 · solar / atmosphere / electrical pathway",
+        "name": "ODIN-E01 \u00b7 solar / atmosphere / electrical pathway",
         "status": "active",
         "detail": "Literature synthesis is underway. Solar-radiation effects on the ionosphere and geomagnetic-storm geoelectric effects are established; an atmospheric-wave-to-fast-ground-EMP link is not established.",
         "next_step": "Build synchronized event/control comparisons across flare, IMF, ionosphere, atmospheric wave, ground E-field and direct-current channels."

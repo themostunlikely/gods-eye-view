@@ -351,12 +351,12 @@ test('auto-IMF flags and moving-sensor cells normalize; identifiers dropped', ()
     generated_at: '2026-12-17T03:48Z',
     coverage: { cells_observed: 8, cells_total: 648 },
     flags: [
-      { kind: 'aircraft_density_cell', lat: 12.5, lon: 122.5, age_band: 'fresh',
+      { kind: 'aircraft_density_cell', lat: 12.5, lon: 122.5, age_hours: 0, age_band: 'fresh',
         values: { aircraft_count_in_cell: 32, cell_deg: 5, identifiers_stored: false } },
       { kind: 'aircraft', lat: 0, lon: 0, values: { icao24: 'abc123' } },
     ],
   };
-  const snapshot = normalizeOdinSnapshot(payload);
+  const snapshot = normalizeOdinSnapshot(payload, Date.parse('2026-12-17T03:48Z'));
   assert.equal(snapshot.autoImf.entries[0].flagged[0].zone, 'Mayon');
   assert.equal(snapshot.autoImf.entries[0].outcome, null);
   assert.equal(snapshot.autoImf.scoreboard.leaks, 1);
@@ -416,4 +416,18 @@ test('research status is descriptive and does not alter the frozen model', () =>
   assert.deepEqual(snapshot.researchStatus.causalChain, [
     'IMF disturbance at L1', 'Earth EMF pulse', 'ground-current response',
   ]);
+});
+
+
+test('moving-sensor age band grows from generated_at, never fails fresh', () => {
+  const payload = validPayload();
+  const generated = '2026-12-17T03:48:01Z';
+  const cases = [[2,0,'fresh'],[2,5,'current'],[20,5,'aging'],[40,10,'stale'],[90,10,'expired'],[6,0,'fresh'],[24,0,'current'],[96,0,'stale'],[96,0.01,'expired']];
+  for (const [age, elapsed, band] of cases) {
+    payload.moving_sensors = { generated_at: generated, flags: [{ kind: 'aircraft_density_cell', lat: 12.5, lon: 122.5, age_hours: age, age_band: 'fresh', values: { cell_deg: 5 } }] };
+    const snap = normalizeOdinSnapshot(payload, Date.parse(generated) + elapsed * 3600000);
+    assert.equal(snap.movingSensors.flags[0].ageBand, band);
+  }
+  payload.moving_sensors = { generated_at: 'not-a-date', flags: [{ kind: 'aircraft_density_cell', lat: 12.5, lon: 122.5, age_band: 'fresh', values: { cell_deg: 5 } }] };
+  assert.equal(normalizeOdinSnapshot(payload).movingSensors.flags[0].ageBand, 'expired');
 });

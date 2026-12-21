@@ -344,7 +344,19 @@ const normalizeAutoImf = (autoImf) => {
  * individual identifier field is dropped, never rendered.
  */
 const IDENTIFIER_KEYS = ['icao24', 'callsign', 'tail', 'mmsi', 'vessel_id'];
-const normalizeMovingSensors = (moving) => {
+const movingSensorAgeBand = (flag, generatedAt, nowMs) => {
+  const generatedMs = Date.parse(generatedAt);
+  if (!isFiniteNumber(flag.age_hours) || flag.age_hours < 0 ||
+      !Number.isFinite(generatedMs) || !Number.isFinite(nowMs)) return 'expired';
+  const effectiveAgeHours = flag.age_hours +
+    Math.max(0, nowMs - generatedMs) / 3600000;
+  if (effectiveAgeHours <= 6) return 'fresh';
+  if (effectiveAgeHours <= 24) return 'current';
+  if (effectiveAgeHours <= 48) return 'aging';
+  if (effectiveAgeHours <= 96) return 'stale';
+  return 'expired';
+};
+const normalizeMovingSensors = (moving, nowMs = Date.now()) => {
   if (!moving || typeof moving !== 'object') return null;
   const flags = Array.isArray(moving.flags)
     ? moving.flags
@@ -359,7 +371,7 @@ const normalizeMovingSensors = (moving) => {
           kind: textOrNull(f.kind) ?? 'aggregate_cell',
           lat: f.lat,
           lon: f.lon,
-          ageBand: textOrNull(f.age_band),
+          ageBand: movingSensorAgeBand(f, moving.generated_at, nowMs),
           count: isFiniteNumber(f.values?.aircraft_count_in_cell)
             ? f.values.aircraft_count_in_cell
             : null,
@@ -682,7 +694,7 @@ const normalizeResearchStatus = (research) => {
  * @param {unknown} payload
  * @returns {object|null} Normalized snapshot, or null when unusable.
  */
-export function normalizeOdinSnapshot(payload) {
+export function normalizeOdinSnapshot(payload, nowMs = Date.now()) {
   if (!payload || typeof payload !== 'object') return null;
   const knownPoints = normalizePoints(payload.known_points);
   const crossPoints = normalizePoints(payload.cross_points);
@@ -723,7 +735,7 @@ export function normalizeOdinSnapshot(payload) {
     centres: normalizePoints(payload.centres),
     zones: normalizeZones(payload.zones),
     autoImf: normalizeAutoImf(payload.auto_imf),
-    movingSensors: normalizeMovingSensors(payload.moving_sensors),
+    movingSensors: normalizeMovingSensors(payload.moving_sensors, nowMs),
     shock: normalizeShock(payload.shock),
     chargeTime: normalizeChargeTime(payload.charge_time),
     predictions: normalizePredictions(payload.predictions),
