@@ -44,12 +44,12 @@ async function openMap(token) {
   saveButton.disabled = true;
   try {
     const kit = await loadMapKit();
+    kit.addEventListener?.('error', (event) => {
+      setStatus('Apple Maps error: ' + (event?.status || 'authorization or service error'));
+    });
     kit.init({
       authorizationCallback: (done) => done(token),
       language: 'en',
-    });
-    kit.addEventListener?.('error', (event) => {
-      setStatus('Apple Maps error: ' + (event?.status || 'authorization or service error'));
     });
     if (!mapInstance) {
       mapInstance = new kit.Map(mapElement, {
@@ -103,8 +103,14 @@ for (const button of mapTypeButtons) {
 coordinateForm.addEventListener('submit', (event) => {
   event.preventDefault();
   if (!mapInstance) return;
-  const lat = Number(document.querySelector('#latitude').value);
-  const lon = Number(document.querySelector('#longitude').value);
+  const latitudeValue = document.querySelector('#latitude').value.trim();
+  const longitudeValue = document.querySelector('#longitude').value.trim();
+  if (!latitudeValue || !longitudeValue) {
+    setStatus('Enter both latitude and longitude.');
+    return;
+  }
+  const lat = Number(latitudeValue);
+  const lon = Number(longitudeValue);
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
     setStatus('Enter a valid latitude (-90 to 90) and longitude (-180 to 180).');
     return;
