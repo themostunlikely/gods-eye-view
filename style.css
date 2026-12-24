@@ -71,3 +71,24 @@
 @import './src/ui/styles/guide.css';
 @import './src/ui/styles/sonar.css';
 @import './src/ui/styles/hud-styles.css';
+
+
+/* Separate Apple Maps geographic reference; this control never changes globe state. */
+#apple-map-launch {
+  position: fixed;
+  z-index: 80;
+  top: 14px;
+  right: 14px;
+  padding: 9px 12px;
+  border: 1px solid #47758a;
+  border-radius: 7px;
+  background: #0b1b28ef;
+  color: #bdefff;
+  text-decoration: none;
+  font: 600 10px ui-monospace, monospace;
+  letter-spacing: .1em;
+  box-shadow: 0 4px 18px #0008;
+}
+@media (max-width: 700px) {
+  #apple-map-launch { top: 10px; right: 10px; }
+}
