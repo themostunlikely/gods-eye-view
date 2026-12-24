@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d14">
+  <title>Apple Maps Reference | God's Eye View</title>
+  <link rel="stylesheet" href="./apple-map.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="back-link" href="./index.html">← GOD'S EYE VIEW</a>
+    <div class="heading">
+      <span class="eyebrow">REFERENCE GEOGRAPHY</span>
+      <h1>Apple Maps</h1>
+      <p>Independent geographic reference. Odin's globe and model geometry remain unchanged.</p>
+    </div>
+    <span class="reference-tag">REFERENCE ONLY</span>
+  </header>
+
+  <main>
+    <section id="setup" class="setup-card" aria-labelledby="setup-title">
+      <div>
+        <span class="eyebrow">ONE-TIME SETUP</span>
+        <h2 id="setup-title">Connect Apple Maps</h2>
+        <p>Create a <strong>MapKit JS</strong> token in your Apple Developer account, restricted to <code>themostunlikely.github.io</code>. Paste the token below. Do not paste a private key.</p>
+        <a href="https://developer.apple.com/documentation/mapkitjs/creating-a-maps-token" target="_blank" rel="noopener noreferrer">Apple's token instructions ↗</a>
+      </div>
+      <label for="map-token">MapKit JS token</label>
+      <input id="map-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your domain-restricted Maps token">
+      <div class="setup-actions">
+        <button id="save-token" class="primary">Save on this device &amp; open map</button>
+        <button id="clear-token" class="quiet" type="button">Clear saved token</button>
+      </div>
+      <p class="fine-print">The Maps token is stored only in this browser's local storage. It is not a private signing key. Use a domain-restricted token and revoke it in your Apple Developer account if needed.</p>
+    </section>
+
+    <section class="map-shell" aria-label="Apple Maps reference map">
+      <div class="map-toolbar">
+        <div class="map-modes" role="group" aria-label="Map style">
+          <button data-map-type="standard" class="selected" disabled>Standard</button>
+          <button data-map-type="satellite" disabled>Satellite</button>
+          <button data-map-type="hybrid" disabled>Hybrid</button>
+        </div>
+        <form id="coordinate-form" class="coordinate-form">
+          <label class="sr-only" for="latitude">Latitude</label>
+          <input id="latitude" type="number" min="-90" max="90" step="any" placeholder="Latitude" disabled>
+          <label class="sr-only" for="longitude">Longitude</label>
+          <input id="longitude" type="number" min="-180" max="180" step="any" placeholder="Longitude" disabled>
+          <button id="go-coordinate" type="submit" disabled>Go to coordinates</button>
+        </form>
+      </div>
+      <div id="apple-map" role="application" aria-label="Interactive Apple map">
+        <div class="map-placeholder">
+          <strong>Apple Maps is waiting for authorization</strong>
+          <span>Add a MapKit JS token above to load the reference map.</span>
+        </div>
+      </div>
+      <div id="map-status" class="map-status" role="status" aria-live="polite">Not connected</div>
+    </section>
+
+    <aside class="boundary-note">
+      <strong>Model boundary:</strong> This map is a separate geographic reference. It does not replace or transform the Antarctica-centered Odin-Thor geometry, alter coordinates, or feed map data into calculations.
+    </aside>
+  </main>
+  <script type="module" src="./apple-map.js"></script>
+</body>
+</html>
