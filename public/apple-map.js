@@ -92,9 +92,9 @@ for (const button of mapTypeButtons) {
   button.addEventListener('click', () => {
     if (!mapInstance) return;
     const types = {
-      standard: mapkit.MapType.Standard,
-      satellite: mapkit.MapType.Satellite,
-      hybrid: mapkit.MapType.Hybrid,
+      standard: globalThis.mapkit.MapType.Standard,
+      satellite: globalThis.mapkit.MapType.Satellite,
+      hybrid: globalThis.mapkit.MapType.Hybrid,
     };
     mapInstance.mapType = types[button.dataset.mapType];
     for (const item of mapTypeButtons) item.classList.toggle('selected', item === button);
@@ -109,9 +109,9 @@ coordinateForm.addEventListener('submit', (event) => {
     setStatus('Enter a valid latitude (-90 to 90) and longitude (-180 to 180).');
     return;
   }
-  mapInstance.region = new mapkit.CoordinateRegion(
-    new mapkit.Coordinate(lat, lon),
-    new mapkit.CoordinateSpan(5, 5),
+  mapInstance.region = new globalThis.mapkit.CoordinateRegion(
+    new globalThis.mapkit.Coordinate(lat, lon),
+    new globalThis.mapkit.CoordinateSpan(5, 5),
   );
   setStatus('Reference view centered on ' + lat.toFixed(4) + ', ' + lon.toFixed(4) + '.');
 });
