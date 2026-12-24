@@ -94,3 +94,11 @@ layer's hexagon grid, Recent Imagery's Sentinel-2 reader and workflow buffers; t
 - Source: <https://github.com/countertype/clipper2-ts>
 - License: Boost Software License 1.0
 - License text: <https://www.boost.org/LICENSE_1_0.txt>
+
+
+## Apple MapKit JS
+
+- Service: Apple Maps, accessed through the official MapKit JS 6 CDN and API at runtime.
+- Provider documentation: https://developer.apple.com/documentation/mapkitjs
+- Authorization: a Maps token created in the Apple Developer account and restricted to the site's domain.
+- Map data remains rendered by Apple Maps and is not extracted, cached, or republished by this project.
