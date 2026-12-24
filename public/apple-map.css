@@ -14,7 +14,7 @@ main{width:min(1440px,100%);margin:auto;padding:22px clamp(12px,2vw,28px) 40px}
 .setup-card h2{margin:5px 0;font-size:18px}.setup-card p{margin:5px 0;color:#aab8c6;font-size:13px;line-height:1.5}.setup-card a{color:#80d8f0;font-size:12px}
 .setup-card label{grid-column:2;grid-row:1;color:#b9c8d6;font-size:12px}
 input{min-width:0;border:1px solid #344b5e;border-radius:8px;padding:11px 12px;background:#08121c;color:#f2f6fb}
-#map-token{grid-column:2;grid-row:1;margin-top:22px;width:100%}
+#map-token{grid-column:2;grid-row:2;margin:0;width:100%}
 .setup-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:8px}
 button{border:1px solid #3b556b;border-radius:8px;padding:10px 13px;background:#162737;color:#e8f3fa;cursor:pointer}
 button:disabled{opacity:.42;cursor:not-allowed}
