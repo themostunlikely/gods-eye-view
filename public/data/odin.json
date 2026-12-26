@@ -10919,6 +10919,76 @@
         "lon": 139.2,
         "antipode": "Thor"
       }
+    ],
+    "bobs_crack_tip": [
+      {
+        "name": "Bob's Crack · Philippine Sea brush · ~40 km",
+        "lat": 33.8,
+        "lon": 142.5,
+        "note": "Hangnail tip · illustrative surface trace; depth is schematic."
+      },
+      {
+        "name": "Bob's Crack · Boso/Kanto · ~60 km",
+        "lat": 35.4,
+        "lon": 140.3,
+        "note": "Narrow upturned section · illustrative."
+      },
+      {
+        "name": "Bob's Crack · Central Japan",
+        "lat": 35.8,
+        "lon": 138,
+        "note": "Hangnail continuation · illustrative."
+      },
+      {
+        "name": "Bob's Crack · Kii",
+        "lat": 34.3,
+        "lon": 136,
+        "note": "Hangnail continuation · illustrative."
+      },
+      {
+        "name": "Bob's Crack · Ehime/Shikoku",
+        "lat": 33.8,
+        "lon": 132.8,
+        "note": "Hangnail continuation · illustrative."
+      },
+      {
+        "name": "Bob's Crack · Kyushu · ~160 km",
+        "lat": 31.5,
+        "lon": 130.5,
+        "note": "Upturned tip ends here; depth schematic."
+      }
+    ],
+    "bobs_crack_lower": [
+      {
+        "name": "Bob's Crack · Dive point · ~260 km",
+        "lat": 29.5,
+        "lon": 127.5,
+        "note": "Data-disappearance / dive point · illustrative."
+      },
+      {
+        "name": "Bob's Crack · Lower plate · ~420 km",
+        "lat": 29,
+        "lon": 124,
+        "note": "Suspect lower-plate continuation · not established."
+      },
+      {
+        "name": "Bob's Crack · Lower plate · ~560 km",
+        "lat": 30,
+        "lon": 120,
+        "note": "Suspect lower-plate continuation · not established."
+      },
+      {
+        "name": "Bob's Crack · Lower plate · ~680 km",
+        "lat": 31,
+        "lon": 115,
+        "note": "Suspect lower-plate continuation · not established."
+      },
+      {
+        "name": "Bob's Crack · Lower plate · ~760 km",
+        "lat": 32,
+        "lon": 110,
+        "note": "Suspect lower-plate continuation · not established."
+      }
     ]
   }
 }
