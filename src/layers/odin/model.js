@@ -206,6 +206,8 @@ const normalizeOdinThor = (section) => {
     magneticPolesRole: textOrNull(section.magnetic_poles_role),
     nodes,
     antipodalPairs: 16,
+    bobsCrackTip: normalizePoints(section.bobs_crack_tip),
+    bobsCrackLower: normalizePoints(section.bobs_crack_lower),
   };
 };
 
