@@ -236,7 +236,7 @@ export function createOdinLayer({
       `32 moving nodes · 16 antipodal pairs · reference epoch ${snapshot.odinThor.referenceEpoch ?? 'not supplied'}`,
       `Fixed geometric anchor: ${snapshot.odinThor.anchor ?? "Earth's center"}`,
       'Electrical activity transitions from one node-associated zone to the next; this is a core model premise.',
-      `Node positions: reference frame; moving-node transform ${snapshot.odinThor.nodeMotion ?? 'not supplied'}`,
+      `Node positions: reference epoch; live motion feed ${snapshot.odinThor.nodeMotion ?? 'not connected'}`,
       `Magnetic poles: ${snapshot.odinThor.magneticPolesRole ?? 'comparison references, not the anchor'}`,
       '— Live observations (density recorded, no threshold) —',
       live.density === null
