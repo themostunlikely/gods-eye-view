@@ -39,7 +39,7 @@ const CARD_HOST_OPTIONS = Object.freeze({
   collisionCapacity: 1,
   moving: false,
 });
-/** 36 point labels plus the status card: the host cohorts them as needed. */
+/** 32 Odin-Thor node labels plus the status card. */
 const LABEL_HOST_OPTIONS = Object.freeze({
   cohortLimit: 40,
   collisionCapacity: 40,
@@ -645,11 +645,7 @@ export function createOdinLayer({
         const points = [];
         const labels = [];
         const byId = new Map();
-        const kinds = [
-          ['node', snapshot.odinThor.nodes],
-          ['v2', snapshot.v2Nodes],
-          ['centre', snapshot.centres],
-        ];
+        const kinds = [['node', snapshot.odinThor.nodes]];
         for (const [kind, rows] of kinds) {
           rows.forEach((point, index) => {
             const id = `${PICK_PREFIX}${kind}:${index}`;
