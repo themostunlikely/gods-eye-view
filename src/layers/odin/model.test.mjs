@@ -84,6 +84,26 @@ const validPayload = () => ({
   ground: { telluric_mV_per_km: null, conductivity_S_per_m: null },
 });
 
+test('Huggs Triangle is normalized as a cosmetic three-point annotation', () => {
+  const payload = validPayload();
+  payload.odin_thor.huggs_triangle = {
+    label: 'Huggs Triangle',
+    created: 'Christmas 2026',
+    vertices: [
+      { name: 'Odin', lat: 52.63, lon: -112.8 },
+      { name: 'Baldr', lat: 10.81, lon: -112.8 },
+      { name: 'Bermuda (frame)', lat: 26.57, lon: -76.8 },
+    ],
+    odessa: { name: '★ Odessa', lat: 31.89, lon: -102.29 },
+  };
+  const snapshot = normalizeOdinSnapshot(payload);
+  assert.equal(snapshot.odinThor.huggsTriangle.vertices.length, 3);
+  assert.equal(snapshot.odinThor.huggsTriangle.odessa.name, '★ Odessa');
+  const invalid = validPayload();
+  invalid.odin_thor.huggs_triangle = { vertices: [], odessa: null };
+  assert.equal(normalizeOdinSnapshot(invalid).odinThor.huggsTriangle, null);
+});
+
 test('Odin-Thor requires the canonical 32 nodes and 16 antipodal pairs', () => {
   const snapshot = normalizeOdinSnapshot(validPayload());
   assert.equal(snapshot.odinThor.nodes.length, 32);
