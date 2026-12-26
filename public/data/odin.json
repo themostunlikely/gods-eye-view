@@ -10689,7 +10689,7 @@
     "coordinate_source": "themostunlikely/odin-colab maps/odin-thor-32-coordinates.csv",
     "coordinate_sha256": "03bebfb6bb5093ea966b99b0a3a8d2a5697a0b243646f1f732c7cd7b40926554",
     "anchor": "Earth's center",
-    "node_motion": "moving; live drift transform not yet supplied to this globe",
+    "node_motion": "moving; live position updates not connected",
     "magnetic_poles_role": "moving comparison references, not the geometric anchor",
     "transition_rule": "Electrical activity transitions from one node-associated zone to the next. Nodes themselves do not zone-jump.",
     "transition_status": "core_model_premise",
