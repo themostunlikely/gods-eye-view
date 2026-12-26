@@ -117,7 +117,7 @@
       "name": "Ran"
     }
   ],
-  "description": "Jason's Odin-SCPM grid: a 30-sided (icosahedron) grid on Earth itself \u2014 12 known points plus 20 cross points \u2014 with a solar-charging rule and a ground-absorption extension. The stream hits the entire sun-facing side at once; the Direct corridor is where the effect concentrates, not where the stream lands.",
+  "description": "Odin-Thor: Earth-centered geometry with 32 moving nodes arranged as 16 antipodal pairs. The coordinates shown are the Nov 7, 2026 reference positions. Electrical activity transitions from one node-associated zone to the next; nodes themselves do not zone-jump.",
   "direct_corridor": {
     "lon_max": -119.3,
     "lon_min": -121.7,
@@ -228,10 +228,10 @@
       "label": "Layer 5"
     }
   ],
-  "layers_note": "Schematic display only \u2014 the 5 radial layers are drawn as rings for reference and do not change any model calculation.",
+  "layers_note": "Schematic display only — the 5 radial layers are drawn as rings for reference and do not change any model calculation.",
   "live": {
     "density": 1.63,
-    "flux": 1.7372926208736317e-07,
+    "flux": 1.7372926208736317e-7,
     "flux_class": "B1.7",
     "kp": 1,
     "kp_estimated": 0.67,
@@ -1312,7 +1312,7 @@
   ],
   "zones": [
     {
-      "name": "Mu \u2014 Vanuatu",
+      "name": "Mu — Vanuatu",
       "polygons": [
         [
           [
@@ -1485,7 +1485,7 @@
       ]
     },
     {
-      "name": "Mu \u2014 Japan active",
+      "name": "Mu — Japan active",
       "polygons": [
         [
           [
@@ -1718,7 +1718,7 @@
       ]
     },
     {
-      "name": "Mu \u2014 Japan Sea",
+      "name": "Mu — Japan Sea",
       "polygons": [
         [
           [
@@ -1841,7 +1841,7 @@
       ]
     },
     {
-      "name": "Mu \u2014 NZ Hikurangi",
+      "name": "Mu — NZ Hikurangi",
       "polygons": [
         [
           [
@@ -2160,7 +2160,7 @@
       ]
     },
     {
-      "name": "Mu \u2014 Mayon",
+      "name": "Mu — Mayon",
       "polygons": [
         [
           [
@@ -2369,7 +2369,7 @@
       ]
     },
     {
-      "name": "Mu \u2014 Kilauea",
+      "name": "Mu — Kilauea",
       "polygons": [
         [
           [
@@ -2460,7 +2460,7 @@
       ]
     },
     {
-      "name": "Mu \u2014 Japan quiet",
+      "name": "Mu — Japan quiet",
       "polygons": [
         [
           [
@@ -3175,7 +3175,7 @@
       ]
     },
     {
-      "name": "Aleutian\u2013Alaska arc",
+      "name": "Aleutian–Alaska arc",
       "polygons": [
         [
           [
@@ -4896,7 +4896,7 @@
       ]
     },
     {
-      "name": "Alpine\u2013Himalayan belt",
+      "name": "Alpine–Himalayan belt",
       "polygons": [
         [
           [
@@ -7582,7 +7582,7 @@
       ]
     },
     {
-      "name": "Sunda\u2013Java arc",
+      "name": "Sunda–Java arc",
       "polygons": [
         [
           [
@@ -9200,7 +9200,7 @@
       ]
     },
     {
-      "name": "Tonga\u2013Kermadec arc",
+      "name": "Tonga–Kermadec arc",
       "polygons": [
         [
           [
@@ -9775,7 +9775,7 @@
       "recorded_utc": "2026-12-12T02:18Z",
       "status": "measuring",
       "inputs": {
-        "flare_peak_flux": 9.70520432019839e-06,
+        "flare_peak_flux": 0.00000970520432019839,
         "flare_peak_class": "C9.7",
         "flare_begin_utc": "2026-12-12T00:08Z",
         "flare_peak_utc": "2026-12-12T00:35Z",
@@ -9889,10 +9889,10 @@
         "lat": 12.5,
         "lon": 122.5,
         "cell": {
-          "lat_min": 10.0,
-          "lat_max": 15.0,
-          "lon_min": 120.0,
-          "lon_max": 125.0,
+          "lat_min": 10,
+          "lat_max": 15,
+          "lon_min": 120,
+          "lon_max": 125,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
@@ -9920,10 +9920,10 @@
         "lat": 17.5,
         "lon": 122.5,
         "cell": {
-          "lat_min": 15.0,
-          "lat_max": 20.0,
-          "lon_min": 120.0,
-          "lon_max": 125.0,
+          "lat_min": 15,
+          "lat_max": 20,
+          "lon_min": 120,
+          "lon_max": 125,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
@@ -9951,14 +9951,14 @@
         "lat": 27.5,
         "lon": -97.5,
         "cell": {
-          "lat_min": 25.0,
-          "lat_max": 30.0,
-          "lon_min": -100.0,
-          "lon_max": -95.0,
+          "lat_min": 25,
+          "lat_max": 30,
+          "lon_min": -100,
+          "lon_max": -95,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -9982,14 +9982,14 @@
         "lat": 27.5,
         "lon": -102.5,
         "cell": {
-          "lat_min": 25.0,
-          "lat_max": 30.0,
-          "lon_min": -105.0,
-          "lon_max": -100.0,
+          "lat_min": 25,
+          "lat_max": 30,
+          "lon_min": -105,
+          "lon_max": -100,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10013,14 +10013,14 @@
         "lat": 32.5,
         "lon": -97.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": -100.0,
-          "lon_max": -95.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": -100,
+          "lon_max": -95,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10044,14 +10044,14 @@
         "lat": 32.5,
         "lon": -102.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": -105.0,
-          "lon_max": -100.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": -105,
+          "lon_max": -100,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10075,14 +10075,14 @@
         "lat": 32.5,
         "lon": -107.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": -110.0,
-          "lon_max": -105.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": -110,
+          "lon_max": -105,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10106,14 +10106,14 @@
         "lat": 32.5,
         "lon": 127.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": 125.0,
-          "lon_max": 130.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": 125,
+          "lon_max": 130,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10137,14 +10137,14 @@
         "lat": 32.5,
         "lon": 132.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": 130.0,
-          "lon_max": 135.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": 130,
+          "lon_max": 135,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10168,14 +10168,14 @@
         "lat": 32.5,
         "lon": 137.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": 135.0,
-          "lon_max": 140.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": 135,
+          "lon_max": 140,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10199,14 +10199,14 @@
         "lat": 32.5,
         "lon": 142.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": 140.0,
-          "lon_max": 145.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": 140,
+          "lon_max": 145,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10230,14 +10230,14 @@
         "lat": 37.5,
         "lon": 132.5,
         "cell": {
-          "lat_min": 35.0,
-          "lat_max": 40.0,
-          "lon_min": 130.0,
-          "lon_max": 135.0,
+          "lat_min": 35,
+          "lat_max": 40,
+          "lon_min": 130,
+          "lon_max": 135,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10261,14 +10261,14 @@
         "lat": 37.5,
         "lon": 137.5,
         "cell": {
-          "lat_min": 35.0,
-          "lat_max": 40.0,
-          "lon_min": 135.0,
-          "lon_max": 140.0,
+          "lat_min": 35,
+          "lat_max": 40,
+          "lon_min": 135,
+          "lon_max": 140,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10292,14 +10292,14 @@
         "lat": 37.5,
         "lon": 142.5,
         "cell": {
-          "lat_min": 35.0,
-          "lat_max": 40.0,
-          "lon_min": 140.0,
-          "lon_max": 145.0,
+          "lat_min": 35,
+          "lat_max": 40,
+          "lon_min": 140,
+          "lon_max": 145,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
-        "age_hours": 0.0,
+        "age_hours": 0,
         "age_band": "fresh",
         "color": "#FFFFFF",
         "shape": "circle",
@@ -10323,10 +10323,10 @@
         "lat": 12.5,
         "lon": 127.5,
         "cell": {
-          "lat_min": 10.0,
-          "lat_max": 15.0,
-          "lon_min": 125.0,
-          "lon_max": 130.0,
+          "lat_min": 10,
+          "lat_max": 15,
+          "lon_min": 125,
+          "lon_max": 130,
           "cell_deg": 5
         },
         "observed_date": "2025-06-18",
@@ -10335,7 +10335,7 @@
         "color": "#FF00E5",
         "shape": "x",
         "size": 4,
-        "decay_weight": 0.0,
+        "decay_weight": 0,
         "values": {
           "drifter_count_in_cell": 1,
           "cell_deg": 5,
@@ -10353,10 +10353,10 @@
         "lat": 17.5,
         "lon": 127.5,
         "cell": {
-          "lat_min": 15.0,
-          "lat_max": 20.0,
-          "lon_min": 125.0,
-          "lon_max": 130.0,
+          "lat_min": 15,
+          "lat_max": 20,
+          "lon_min": 125,
+          "lon_max": 130,
           "cell_deg": 5
         },
         "observed_date": "2025-06-18",
@@ -10365,7 +10365,7 @@
         "color": "#FF00E5",
         "shape": "x",
         "size": 4,
-        "decay_weight": 0.0,
+        "decay_weight": 0,
         "values": {
           "drifter_count_in_cell": 2,
           "cell_deg": 5,
@@ -10383,10 +10383,10 @@
         "lat": 17.5,
         "lon": 132.5,
         "cell": {
-          "lat_min": 15.0,
-          "lat_max": 20.0,
-          "lon_min": 130.0,
-          "lon_max": 135.0,
+          "lat_min": 15,
+          "lat_max": 20,
+          "lon_min": 130,
+          "lon_max": 135,
           "cell_deg": 5
         },
         "observed_date": "2025-06-18",
@@ -10395,7 +10395,7 @@
         "color": "#FF00E5",
         "shape": "x",
         "size": 4,
-        "decay_weight": 0.0,
+        "decay_weight": 0,
         "values": {
           "drifter_count_in_cell": 1,
           "cell_deg": 5,
@@ -10413,10 +10413,10 @@
         "lat": 12.5,
         "lon": 122.5,
         "cell": {
-          "lat_min": 10.0,
-          "lat_max": 15.0,
-          "lon_min": 120.0,
-          "lon_max": 125.0,
+          "lat_min": 10,
+          "lat_max": 15,
+          "lon_min": 120,
+          "lon_max": 125,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
@@ -10430,9 +10430,9 @@
           "metar_count_in_cell": 1,
           "cell_deg": 5,
           "identifiers_stored": false,
-          "mean_temp_c": 24.0,
-          "mean_wind_speed_kt": 3.0,
-          "mean_altim_hpa": 1013.0
+          "mean_temp_c": 24,
+          "mean_wind_speed_kt": 3,
+          "mean_altim_hpa": 1013
         },
         "source": "awc_metar_aggregated",
         "proxy": true,
@@ -10445,10 +10445,10 @@
         "lat": 32.5,
         "lon": -102.5,
         "cell": {
-          "lat_min": 30.0,
-          "lat_max": 35.0,
-          "lon_min": -105.0,
-          "lon_max": -100.0,
+          "lat_min": 30,
+          "lat_max": 35,
+          "lon_min": -105,
+          "lon_max": -100,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
@@ -10463,7 +10463,7 @@
           "cell_deg": 5,
           "identifiers_stored": false,
           "mean_temp_c": 23.3,
-          "mean_wind_speed_kt": 11.0,
+          "mean_wind_speed_kt": 11,
           "mean_altim_hpa": 1008.5
         },
         "source": "awc_metar_aggregated",
@@ -10477,10 +10477,10 @@
         "lat": 37.5,
         "lon": 137.5,
         "cell": {
-          "lat_min": 35.0,
-          "lat_max": 40.0,
-          "lon_min": 135.0,
-          "lon_max": 140.0,
+          "lat_min": 35,
+          "lat_max": 40,
+          "lon_min": 135,
+          "lon_max": 140,
           "cell_deg": 5
         },
         "observed_date": "2026-12-21",
@@ -10494,9 +10494,9 @@
           "metar_count_in_cell": 1,
           "cell_deg": 5,
           "identifiers_stored": false,
-          "mean_temp_c": 2.0,
-          "mean_wind_speed_kt": 9.0,
-          "mean_altim_hpa": 1029.0
+          "mean_temp_c": 2,
+          "mean_wind_speed_kt": 9,
+          "mean_altim_hpa": 1029
         },
         "source": "awc_metar_aggregated",
         "proxy": true,
@@ -10513,7 +10513,7 @@
   "auto_imf_note": "Auto-IMF flag contract auto-imf-globe-flag/v1; frozen 3/10 display retired 2026-12-16 per Jason.",
   "research_status": {
     "as_of_utc": "2026-12-16T09:53:00Z",
-    "mode": "LIVE EXPERIMENTAL MODEL \u00b7 updates with incoming observations and separately timestamped forecasts. Frozen Model 1 remains the static anchor and fallback; its 3/10 historical scoreboard is not modified.",
+    "mode": "LIVE EXPERIMENTAL MODEL · updates with incoming observations and separately timestamped forecasts. Frozen Model 1 remains the static anchor and fallback; its 3/10 historical scoreboard is not modified.",
     "causal_chain": [
       "Solar plasma / IMF disturbance measured at L1",
       "Magnetosphere and ionosphere response",
@@ -10569,9 +10569,9 @@
         "detail": "BGS HAD/ESK/LER E-field source identified; direct feed is not wired into the globe. Magnetometers are not telluric-current measurements."
       },
       {
-        "name": "J = \u03c3E",
+        "name": "J = σE",
         "status": "modeled proxy only",
-        "detail": "SWPC EMTF 3-D modeled E-field with 50 \u03a9\u00b7m anchor and 10\u2013200 \u03a9\u00b7m range; quality flags retained. Not a direct telluric measurement."
+        "detail": "SWPC EMTF 3-D modeled E-field with 50 Ω·m anchor and 10–200 Ω·m range; quality flags retained. Not a direct telluric measurement."
       },
       {
         "name": "Ground magnetometers",
@@ -10581,7 +10581,7 @@
       {
         "name": "Schumann / ELF",
         "status": "Tomsk check available; globe feed not integrated",
-        "detail": "Latest handoff reports no narrow 24\u201326 Hz burst above baseline; retain as a separate atmospheric/ELF layer."
+        "detail": "Latest handoff reports no narrow 24–26 Hz burst above baseline; retain as a separate atmospheric/ELF layer."
       },
       {
         "name": "Weather / soil saturation",
@@ -10591,7 +10591,7 @@
       {
         "name": "Geology / substrate",
         "status": "research handoff received; integration in progress",
-        "detail": "18 mapped zones / 70 polygons and 24 substrate rows. Global GEM inventory declares 13,696 features, but only 6,848 features in parts 1\u20132 of 4 are currently committed."
+        "detail": "18 mapped zones / 70 polygons and 24 substrate rows. Global GEM inventory declares 13,696 features, but only 6,848 features in parts 1–2 of 4 are currently committed."
       },
       {
         "name": "Maritime / aviation",
@@ -10611,9 +10611,9 @@
       "kp": 1,
       "imf_bt_nt": 5.58,
       "imf_bz_gsm_nt": -4.75,
-      "xray_flux_w_m2": 2.4e-07,
+      "xray_flux_w_m2": 2.4e-7,
       "radio_status": "No new Type II/IV or sudden-impulse alert at this check.",
-      "schumann_status": "Tomsk: no narrow 24\u201326 Hz burst above baseline in the newest six-hour window.",
+      "schumann_status": "Tomsk: no narrow 24–26 Hz burst above baseline in the newest six-hour window.",
       "note": "This is a reported check time, not a verified per-field measurement timestamp. Values are not substituted into the raw live time series."
     },
     "prediction_summary": "Prediction ledger: Hugsknungr PRED-20261214-05 recorded HIT; PRED-20261214-03 and -04 missed; Jason PRED-20261214-01 missed on magnitude size. Other calls remain separately attributed and must be checked in reports/prediction-sheet.md. Running-model calls are not the frozen 3/10 scoreboard.",
@@ -10621,15 +10621,15 @@
       "Do not infer ground-current response directly from an IMF disturbance. Test the Earth-side EMF pulse and ground response as separate stages.",
       "Record every proton-density measurement as a variable only. Density threshold removed 2026-12-17: no number is an activation threshold until observed activation defines one.",
       "Charging, saturation, activation and dissipation are physical-state tracking labels, not hit/miss labels.",
-      "South America\u2013Zealandia corridor and its proposed antipodal current node are awaiting Muse's detailed handoff and coordinate reconciliation; do not draw or merge an unverified line.",
-      "East Africa\u2013Zealandia ridge observation is present in prior model memory; keep it distinct from the South America\u2013Zealandia corridor.",
+      "South America–Zealandia corridor and its proposed antipodal current node are awaiting Muse's detailed handoff and coordinate reconciliation; do not draw or merge an unverified line.",
+      "East Africa–Zealandia ridge observation is present in prior model memory; keep it distinct from the South America–Zealandia corridor.",
       "Upper fault/fracture mapping to approximately 75 miles is a working division. The proposed seven deeper plates remain a testable hypothesis.",
       "No geometry, formula, threshold, frozen score, historical record or prediction has been changed by this research-status layer."
     ],
     "monitoring_variable_target": 34,
     "workstreams": [
       {
-        "name": "ODIN-E01 \u00b7 solar / atmosphere / electrical pathway",
+        "name": "ODIN-E01 · solar / atmosphere / electrical pathway",
         "status": "active",
         "detail": "Literature synthesis is underway. Solar-radiation effects on the ionosphere and geomagnetic-storm geoelectric effects are established; an atmospheric-wave-to-fast-ground-EMP link is not established.",
         "next_step": "Build synchronized event/control comparisons across flare, IMF, ionosphere, atmospheric wave, ground E-field and direct-current channels."
@@ -10681,6 +10681,243 @@
         "status": "protected",
         "detail": "Frozen Antarctica-centered baseline remains unchanged. Research notes, experimental observations and the historical 3/10 score remain separate.",
         "next_step": "No changes unless the user explicitly authorizes a major model update."
+      }
+    ]
+  },
+  "odin_thor": {
+    "reference_epoch": "2026-11-07",
+    "coordinate_source": "themostunlikely/odin-colab maps/odin-thor-32-coordinates.csv",
+    "coordinate_sha256": "03bebfb6bb5093ea966b99b0a3a8d2a5697a0b243646f1f732c7cd7b40926554",
+    "anchor": "Earth's center",
+    "node_motion": "moving; live drift transform not yet supplied to this globe",
+    "magnetic_poles_role": "moving comparison references, not the geometric anchor",
+    "transition_rule": "Electrical activity transitions from one node-associated zone to the next. Nodes themselves do not zone-jump.",
+    "transition_status": "core_model_premise",
+    "antipodal_pairs": 16,
+    "nodes": [
+      {
+        "name": "Bermuda",
+        "set": "sanderson",
+        "lat": 26.57,
+        "lon": -76.8,
+        "antipode": "Wharton Basin"
+      },
+      {
+        "name": "Algerian Sahara",
+        "set": "sanderson",
+        "lat": 26.57,
+        "lon": -4.8,
+        "antipode": "Loyalty Is."
+      },
+      {
+        "name": "Pakistan / Indus",
+        "set": "sanderson",
+        "lat": 26.57,
+        "lon": 67.2,
+        "antipode": "Easter Is. Fracture"
+      },
+      {
+        "name": "Devil's Sea",
+        "set": "sanderson",
+        "lat": 26.57,
+        "lon": 139.2,
+        "antipode": "S. Atlantic Anomaly"
+      },
+      {
+        "name": "Hamakulia",
+        "set": "sanderson",
+        "lat": 26.57,
+        "lon": -148.8,
+        "antipode": "Eswatini"
+      },
+      {
+        "name": "S. Atlantic Anomaly",
+        "set": "sanderson",
+        "lat": -26.57,
+        "lon": -40.8,
+        "antipode": "Devil's Sea"
+      },
+      {
+        "name": "Eswatini",
+        "set": "sanderson",
+        "lat": -26.57,
+        "lon": 31.2,
+        "antipode": "Hamakulia"
+      },
+      {
+        "name": "Wharton Basin",
+        "set": "sanderson",
+        "lat": -26.57,
+        "lon": 103.2,
+        "antipode": "Bermuda"
+      },
+      {
+        "name": "Loyalty Is.",
+        "set": "sanderson",
+        "lat": -26.57,
+        "lon": 175.2,
+        "antipode": "Algerian Sahara"
+      },
+      {
+        "name": "Easter Is. Fracture",
+        "set": "sanderson",
+        "lat": -26.57,
+        "lon": -112.8,
+        "antipode": "Pakistan / Indus"
+      },
+      {
+        "name": "North Pole",
+        "set": "sanderson",
+        "lat": 90,
+        "lon": 0,
+        "antipode": "South Pole"
+      },
+      {
+        "name": "South Pole",
+        "set": "sanderson",
+        "lat": -90,
+        "lon": 0,
+        "antipode": "North Pole"
+      },
+      {
+        "name": "Odin",
+        "set": "cross",
+        "lat": 52.63,
+        "lon": -112.8,
+        "antipode": "Forseti"
+      },
+      {
+        "name": "Thor",
+        "set": "cross",
+        "lat": 52.63,
+        "lon": -40.8,
+        "antipode": "Ran"
+      },
+      {
+        "name": "Loki",
+        "set": "cross",
+        "lat": 52.63,
+        "lon": 31.2,
+        "antipode": "Vidar"
+      },
+      {
+        "name": "Freyja",
+        "set": "cross",
+        "lat": 52.63,
+        "lon": 103.2,
+        "antipode": "Vali"
+      },
+      {
+        "name": "Freyr",
+        "set": "cross",
+        "lat": 52.63,
+        "lon": 175.2,
+        "antipode": "Hodr"
+      },
+      {
+        "name": "Baldr",
+        "set": "cross",
+        "lat": 10.81,
+        "lon": -112.8,
+        "antipode": "Hel"
+      },
+      {
+        "name": "Tyr",
+        "set": "cross",
+        "lat": 10.81,
+        "lon": -40.8,
+        "antipode": "Ull"
+      },
+      {
+        "name": "Heimdall",
+        "set": "cross",
+        "lat": 10.81,
+        "lon": 31.2,
+        "antipode": "Bragi"
+      },
+      {
+        "name": "Frigg",
+        "set": "cross",
+        "lat": 10.81,
+        "lon": 103.2,
+        "antipode": "Njord"
+      },
+      {
+        "name": "Idunn",
+        "set": "cross",
+        "lat": 10.81,
+        "lon": 175.2,
+        "antipode": "Skadi"
+      },
+      {
+        "name": "Bragi",
+        "set": "cross",
+        "lat": -10.81,
+        "lon": -148.8,
+        "antipode": "Heimdall"
+      },
+      {
+        "name": "Njord",
+        "set": "cross",
+        "lat": -10.81,
+        "lon": -76.8,
+        "antipode": "Frigg"
+      },
+      {
+        "name": "Skadi",
+        "set": "cross",
+        "lat": -10.81,
+        "lon": -4.8,
+        "antipode": "Idunn"
+      },
+      {
+        "name": "Hel",
+        "set": "cross",
+        "lat": -10.81,
+        "lon": 67.2,
+        "antipode": "Baldr"
+      },
+      {
+        "name": "Ull",
+        "set": "cross",
+        "lat": -10.81,
+        "lon": 139.2,
+        "antipode": "Tyr"
+      },
+      {
+        "name": "Vidar",
+        "set": "cross",
+        "lat": -52.63,
+        "lon": -148.8,
+        "antipode": "Loki"
+      },
+      {
+        "name": "Vali",
+        "set": "cross",
+        "lat": -52.63,
+        "lon": -76.8,
+        "antipode": "Freyja"
+      },
+      {
+        "name": "Hodr",
+        "set": "cross",
+        "lat": -52.63,
+        "lon": -4.8,
+        "antipode": "Freyr"
+      },
+      {
+        "name": "Forseti",
+        "set": "cross",
+        "lat": -52.63,
+        "lon": 67.2,
+        "antipode": "Odin"
+      },
+      {
+        "name": "Ran",
+        "set": "cross",
+        "lat": -52.63,
+        "lon": 139.2,
+        "antipode": "Thor"
       }
     ]
   }
