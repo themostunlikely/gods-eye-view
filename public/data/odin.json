@@ -10989,6 +10989,33 @@
         "lon": 110,
         "note": "Suspect lower-plate continuation · not established."
       }
-    ]
+    ],
+    "huggs_triangle": {
+      "label": "Huggs Triangle",
+      "note": "Cosmetic annotation created Christmas 2026. Lines connect the three reference nodes; Odessa is marked with a star.",
+      "created": "Christmas 2026",
+      "vertices": [
+        {
+          "name": "Odin",
+          "lat": 52.63,
+          "lon": -112.8
+        },
+        {
+          "name": "Baldr",
+          "lat": 10.81,
+          "lon": -112.8
+        },
+        {
+          "name": "Bermuda (frame)",
+          "lat": 26.57,
+          "lon": -76.8
+        }
+      ],
+      "odessa": {
+        "name": "Odessa ★",
+        "lat": 31.89,
+        "lon": -102.29
+      }
+    }
   }
 }
