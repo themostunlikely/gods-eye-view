@@ -805,6 +805,28 @@ export function createOdinLayer({
             },
           },
           axisLineItem(snapshot.axisMeridian),
+          ...(snapshot.odinThor.bobsCrackTip.length > 1
+            ? [{
+                id: 'odin-bobs-crack-tip',
+                positions: snapshot.odinThor.bobsCrackTip.map((point) =>
+                  fromDegrees(point.lon, point.lat, 0),
+                ),
+                widthPx: 3,
+                mode: 'draped',
+                style: { kind: 'solid', color: hexColor('#ffffff', 0.95) },
+              }]
+            : []),
+          ...(snapshot.odinThor.bobsCrackLower.length > 1
+            ? [{
+                id: 'odin-bobs-crack-lower',
+                positions: snapshot.odinThor.bobsCrackLower.map((point) =>
+                  fromDegrees(point.lon, point.lat, 0),
+                ),
+                widthPx: 3,
+                mode: 'draped',
+                style: { kind: 'solid', color: hexColor('#ff00ff', 0.95) },
+              }]
+            : []),
           ...(snapshot.odinThor.huggsTriangle
             ? [{
                 id: 'odin-huggs-triangle',
@@ -861,6 +883,31 @@ export function createOdinLayer({
                 verticalOnly: true,
                 placement: 'above',
               });
+        if (snapshot.odinThor.huggsTriangle) {
+          const [a, b, c] = snapshot.odinThor.huggsTriangle.vertices;
+          const centre = fromDegrees(
+            (a.lon + b.lon + c.lon) / 3,
+            (a.lat + b.lat + c.lat) / 3,
+            0,
+          );
+          labels.push({
+            id: 'odin-huggs-triangle-label',
+            position: centre,
+            variant: 'label',
+            title: 'Huggs Triangle · Created Christmas 2026',
+            accent: '#f0e000',
+            priority: 4900,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: true,
+            terrainOcclusion: false,
+            gapPx: 15,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
         _pointById = byId;
         if (_selectedId) publishCard();
         overlayHost.setEntries(
