@@ -29,9 +29,9 @@ export * from './solarSystem.js';
 const msg = (text) => text;
 
 /** The layer's id, name and icon as the catalog and layer list show them. */
-export const ODIN_LAYER_NAME = 'Odin Grid';
+export const ODIN_LAYER_NAME = 'Odin-Thor 32-Node Model';
 export const ODIN_LAYER_ICON = '✦';
-export const ODIN_LAYER_SOURCE = 'Odin SCPM · NOAA SWPC';
+export const ODIN_LAYER_SOURCE = 'Odin-Thor · 32 canonical nodes';
 
 const PICK_PREFIX = 'odin-point:';
 const CARD_HOST_OPTIONS = Object.freeze({
@@ -39,7 +39,7 @@ const CARD_HOST_OPTIONS = Object.freeze({
   collisionCapacity: 1,
   moving: false,
 });
-/** 36 point labels plus the status card: the host cohorts them as needed. */
+/** 32 Odin-Thor node labels plus the status card. */
 const LABEL_HOST_OPTIONS = Object.freeze({
   cohortLimit: 40,
   collisionCapacity: 40,
@@ -48,6 +48,10 @@ const LABEL_HOST_OPTIONS = Object.freeze({
 let instances = 0;
 
 const POINT_STYLE = Object.freeze({
+  node: { pixelSize: 13, color: '#fbbf24' },
+  crackTip: { pixelSize: 11, color: '#ffffff' },
+  crackLower: { pixelSize: 11, color: '#ff00ff' },
+  huggsStar: { pixelSize: 22, color: '#ffff00' },
   known: { pixelSize: 12, color: ODIN_COLORS.known },
   cross: { pixelSize: 9, color: ODIN_COLORS.cross },
   v2: { pixelSize: 15, color: ODIN_COLORS.v2 },
@@ -55,6 +59,10 @@ const POINT_STYLE = Object.freeze({
 });
 const LABEL_PRIORITY = Object.freeze({
   v2: 3000,
+  node: 2200,
+  crackTip: 2100,
+  crackLower: 2050,
+  huggsStar: 5000,
   known: 2000,
   cross: 1000,
   centre: 500,
@@ -169,7 +177,7 @@ function labelEntry(point, kind, index) {
     id: `${PICK_PREFIX}${kind}:${index}`,
     position: fromDegrees(point.lon, point.lat, 0),
     variant: 'label',
-    title: point.name,
+    title: kind === 'huggsStar' ? '★ Odessa' : point.name,
     accent: style.color,
     priority: LABEL_PRIORITY[kind],
     collisionGroup: 'ambient-label',
@@ -230,6 +238,12 @@ export function createOdinLayer({
     const live = snapshot.live;
     const verdict = corridorVerdict(snapshot);
     const lines = [
+      '— Odin-Thor core model —',
+      `32 moving nodes · 16 antipodal pairs · reference epoch ${snapshot.odinThor.referenceEpoch ?? 'not supplied'}`,
+      `Fixed geometric anchor: ${snapshot.odinThor.anchor ?? "Earth's center"}`,
+      'Electrical activity transitions from one node-associated zone to the next; this is a core model premise.',
+      `Node positions: reference epoch; live motion feed ${snapshot.odinThor.nodeMotion ?? 'not connected'}`,
+      `Magnetic poles: ${snapshot.odinThor.magneticPolesRole ?? 'comparison references, not the anchor'}`,
       '— Live observations (density recorded, no threshold) —',
       live.density === null
         ? 'Solar proton density Np —'
@@ -638,10 +652,10 @@ export function createOdinLayer({
         const labels = [];
         const byId = new Map();
         const kinds = [
-          ['known', snapshot.knownPoints],
-          ['cross', snapshot.crossPoints],
-          ['v2', snapshot.v2Nodes],
-          ['centre', snapshot.centres],
+          ['node', snapshot.odinThor.nodes],
+          ['crackTip', snapshot.odinThor.bobsCrackTip],
+          ['crackLower', snapshot.odinThor.bobsCrackLower],
+          ['huggsStar', snapshot.odinThor.huggsTriangle ? [snapshot.odinThor.huggsTriangle.odessa] : []],
         ];
         for (const [kind, rows] of kinds) {
           rows.forEach((point, index) => {
@@ -791,6 +805,46 @@ export function createOdinLayer({
             },
           },
           axisLineItem(snapshot.axisMeridian),
+          ...(snapshot.odinThor.bobsCrackTip.length > 1
+            ? [{
+                id: 'odin-bobs-crack-tip',
+                positions: snapshot.odinThor.bobsCrackTip.map((point) =>
+                  fromDegrees(point.lon, point.lat, 0),
+                ),
+                widthPx: 3,
+                mode: 'draped',
+                style: { kind: 'solid', color: hexColor('#ffffff', 0.95) },
+              }]
+            : []),
+          ...(snapshot.odinThor.bobsCrackLower.length > 1
+            ? [{
+                id: 'odin-bobs-crack-lower',
+                positions: snapshot.odinThor.bobsCrackLower.map((point) =>
+                  fromDegrees(point.lon, point.lat, 0),
+                ),
+                widthPx: 3,
+                mode: 'draped',
+                style: { kind: 'solid', color: hexColor('#ff00ff', 0.95) },
+              }]
+            : []),
+          ...(snapshot.odinThor.huggsTriangle
+            ? [{
+                id: 'odin-huggs-triangle',
+                positions: [
+                  ...snapshot.odinThor.huggsTriangle.vertices.map((point) =>
+                    fromDegrees(point.lon, point.lat, 0),
+                  ),
+                  fromDegrees(
+                    snapshot.odinThor.huggsTriangle.vertices[0].lon,
+                    snapshot.odinThor.huggsTriangle.vertices[0].lat,
+                    0,
+                  ),
+                ],
+                widthPx: 3,
+                mode: 'draped',
+                style: { kind: 'solid', color: hexColor('#f0e000', 0.95) },
+              }]
+            : []),
           ...snapshot.layers.map(layerRingItem),
           ...(snapshot.zones ?? []).flatMap((zone, zoneIndex) =>
             zone.polygons.map((_, ringIndex) =>
@@ -829,6 +883,31 @@ export function createOdinLayer({
                 verticalOnly: true,
                 placement: 'above',
               });
+        if (snapshot.odinThor.huggsTriangle) {
+          const [a, b, c] = snapshot.odinThor.huggsTriangle.vertices;
+          const centre = fromDegrees(
+            (a.lon + b.lon + c.lon) / 3,
+            (a.lat + b.lat + c.lat) / 3,
+            0,
+          );
+          labels.push({
+            id: 'odin-huggs-triangle-label',
+            position: centre,
+            variant: 'label',
+            title: 'Huggs Triangle\nCreated Christmas 2026',
+            accent: '#f0e000',
+            priority: 4900,
+            collisionGroup: 'ambient-label',
+            paintLane: 'ambient-label',
+            interactive: false,
+            edgeFade: 'keyhole',
+            horizonCull: true,
+            terrainOcclusion: false,
+            gapPx: 15,
+            verticalOnly: true,
+            placement: 'above',
+          });
+        }
         _pointById = byId;
         if (_selectedId) publishCard();
         overlayHost.setEntries(

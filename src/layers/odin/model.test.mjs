@@ -13,6 +13,29 @@ import {
   odinStatusLine,
 } from './model.js';
 
+const testOdinThorNodes = Array.from({ length: 16 }, (_, index) => {
+  const lat = 5 + index * 5;
+  const lon = -170 + index * 20;
+  const oppositeLon = ((lon + 180 + 540) % 360) - 180;
+  const set = index < 6 ? 'sanderson' : 'cross';
+  return [
+    {
+      name: `Node N${index}`,
+      set,
+      lat,
+      lon,
+      antipode: `Node S${index}`,
+    },
+    {
+      name: `Node S${index}`,
+      set,
+      lat: -lat,
+      lon: oppositeLon,
+      antipode: `Node N${index}`,
+    },
+  ];
+}).flat();
+
 const validPayload = () => ({
   axis_meridian: -120.5,
   direct_corridor: { lon_min: -121.7, lon_max: -119.3 },
@@ -41,6 +64,14 @@ const validPayload = () => ({
     { name: 'Freyja Node', lat: -10.81, lon: 103.2 },
     { name: 'Ran Node', lat: -10.81, lon: 139.2 },
   ],
+  odin_thor: {
+    reference_epoch: '2026-11-07',
+    anchor: "Earth's center",
+    node_motion: 'moving; transform pending',
+    transition_rule: 'Electrical activity transitions from one node-associated zone to the next.',
+    magnetic_poles_role: 'moving comparison references, not the geometric anchor',
+    nodes: testOdinThorNodes,
+  },
   live: {
     density: 4.8,
     speed_kms: 379,
@@ -51,6 +82,37 @@ const validPayload = () => ({
     updated_utc: '2026-11-25T07:00:00Z',
   },
   ground: { telluric_mV_per_km: null, conductivity_S_per_m: null },
+});
+
+test('Huggs Triangle is normalized as a cosmetic three-point annotation', () => {
+  const payload = validPayload();
+  payload.odin_thor.huggs_triangle = {
+    label: 'Huggs Triangle',
+    created: 'Christmas 2026',
+    vertices: [
+      { name: 'Odin', lat: 52.63, lon: -112.8 },
+      { name: 'Baldr', lat: 10.81, lon: -112.8 },
+      { name: 'Bermuda (frame)', lat: 26.57, lon: -76.8 },
+    ],
+    odessa: { name: '★ Odessa', lat: 31.89, lon: -102.29 },
+  };
+  const snapshot = normalizeOdinSnapshot(payload);
+  assert.equal(snapshot.odinThor.huggsTriangle.vertices.length, 3);
+  assert.equal(snapshot.odinThor.huggsTriangle.odessa.name, '★ Odessa');
+  const invalid = validPayload();
+  invalid.odin_thor.huggs_triangle = { vertices: [], odessa: null };
+  assert.equal(normalizeOdinSnapshot(invalid).odinThor.huggsTriangle, null);
+});
+
+test('Odin-Thor requires the canonical 32 nodes and 16 antipodal pairs', () => {
+  const snapshot = normalizeOdinSnapshot(validPayload());
+  assert.equal(snapshot.odinThor.nodes.length, 32);
+  assert.equal(snapshot.odinThor.antipodalPairs, 16);
+  assert.equal(snapshot.odinThor.anchor, "Earth's center");
+  assert.equal(snapshot.odinThor.nodes.find((node) => node.name === 'Node N0').antipode, 'Node S0');
+  const invalid = validPayload();
+  invalid.odin_thor.nodes.pop();
+  assert.equal(normalizeOdinSnapshot(invalid), null);
 });
 
 test('verdict is the longitude deviation from the -120.5 axis', () => {
