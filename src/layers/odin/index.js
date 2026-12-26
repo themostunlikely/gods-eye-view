@@ -51,6 +51,7 @@ const POINT_STYLE = Object.freeze({
   node: { pixelSize: 13, color: '#fbbf24' },
   crackTip: { pixelSize: 11, color: '#ffffff' },
   crackLower: { pixelSize: 11, color: '#ff00ff' },
+  huggsStar: { pixelSize: 22, color: '#ffff00' },
   known: { pixelSize: 12, color: ODIN_COLORS.known },
   cross: { pixelSize: 9, color: ODIN_COLORS.cross },
   v2: { pixelSize: 15, color: ODIN_COLORS.v2 },
@@ -61,6 +62,7 @@ const LABEL_PRIORITY = Object.freeze({
   node: 2200,
   crackTip: 2100,
   crackLower: 2050,
+  huggsStar: 5000,
   known: 2000,
   cross: 1000,
   centre: 500,
@@ -175,7 +177,7 @@ function labelEntry(point, kind, index) {
     id: `${PICK_PREFIX}${kind}:${index}`,
     position: fromDegrees(point.lon, point.lat, 0),
     variant: 'label',
-    title: point.name,
+    title: kind === 'huggsStar' ? '★ Odessa · Huggs Triangle · Created Christmas 2026' : point.name,
     accent: style.color,
     priority: LABEL_PRIORITY[kind],
     collisionGroup: 'ambient-label',
@@ -653,6 +655,7 @@ export function createOdinLayer({
           ['node', snapshot.odinThor.nodes],
           ['crackTip', snapshot.odinThor.bobsCrackTip],
           ['crackLower', snapshot.odinThor.bobsCrackLower],
+          ['huggsStar', snapshot.odinThor.huggsTriangle ? [snapshot.odinThor.huggsTriangle.odessa] : []],
         ];
         for (const [kind, rows] of kinds) {
           rows.forEach((point, index) => {
@@ -802,6 +805,24 @@ export function createOdinLayer({
             },
           },
           axisLineItem(snapshot.axisMeridian),
+          ...(snapshot.odinThor.huggsTriangle
+            ? [{
+                id: 'odin-huggs-triangle',
+                positions: [
+                  ...snapshot.odinThor.huggsTriangle.vertices.map((point) =>
+                    fromDegrees(point.lon, point.lat, 0),
+                  ),
+                  fromDegrees(
+                    snapshot.odinThor.huggsTriangle.vertices[0].lon,
+                    snapshot.odinThor.huggsTriangle.vertices[0].lat,
+                    0,
+                  ),
+                ],
+                widthPx: 3,
+                mode: 'draped',
+                style: { kind: 'solid', color: hexColor('#f0e000', 0.95) },
+              }]
+            : []),
           ...snapshot.layers.map(layerRingItem),
           ...(snapshot.zones ?? []).flatMap((zone, zoneIndex) =>
             zone.polygons.map((_, ringIndex) =>
