@@ -888,6 +888,7 @@ export function describeOdinPoint(point, kind) {
     `${kindLabel} · ${point.lat.toFixed(2)}°, ${point.lon.toFixed(2)}°`,
     `Axis deviation ${verdict.deviation.toFixed(2)}° · ${verdict.verdict}`,
   ];
+  if (point.antipode) details.push(`Antipode: ${point.antipode}`);
   if (point.note) details.push(point.note);
   return { title: point.name, details };
 }
