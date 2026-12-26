@@ -891,7 +891,13 @@ export function odinStatusLine(snapshot) {
 /** A grid point's card title and detail lines. */
 export function describeOdinPoint(point, kind) {
   const kindLabel =
-    kind === 'node'
+    kind === 'crackTip'
+      ? "Bob's Crack · upturned tip (provisional)"
+      : kind === 'crackLower'
+        ? "Bob's Crack · suspect lower plate (provisional)"
+        : kind === 'huggsStar'
+          ? 'Odessa · Huggs Triangle (cosmetic)'
+          : kind === 'node'
       ? 'Odin-Thor node'
       : kind === 'known'
         ? 'Known point'
