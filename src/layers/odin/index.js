@@ -29,9 +29,9 @@ export * from './solarSystem.js';
 const msg = (text) => text;
 
 /** The layer's id, name and icon as the catalog and layer list show them. */
-export const ODIN_LAYER_NAME = 'Odin Grid';
+export const ODIN_LAYER_NAME = 'Odin-Thor 32-Node Model';
 export const ODIN_LAYER_ICON = '✦';
-export const ODIN_LAYER_SOURCE = 'Odin SCPM · NOAA SWPC';
+export const ODIN_LAYER_SOURCE = 'Odin-Thor · 32 canonical nodes';
 
 const PICK_PREFIX = 'odin-point:';
 const CARD_HOST_OPTIONS = Object.freeze({
@@ -48,6 +48,7 @@ const LABEL_HOST_OPTIONS = Object.freeze({
 let instances = 0;
 
 const POINT_STYLE = Object.freeze({
+  node: { pixelSize: 13, color: '#fbbf24' },
   known: { pixelSize: 12, color: ODIN_COLORS.known },
   cross: { pixelSize: 9, color: ODIN_COLORS.cross },
   v2: { pixelSize: 15, color: ODIN_COLORS.v2 },
@@ -55,6 +56,7 @@ const POINT_STYLE = Object.freeze({
 });
 const LABEL_PRIORITY = Object.freeze({
   v2: 3000,
+  node: 2200,
   known: 2000,
   cross: 1000,
   centre: 500,
@@ -230,6 +232,12 @@ export function createOdinLayer({
     const live = snapshot.live;
     const verdict = corridorVerdict(snapshot);
     const lines = [
+      '— Odin-Thor core model —',
+      `32 moving nodes · 16 antipodal pairs · reference epoch ${snapshot.odinThor.referenceEpoch ?? 'not supplied'}`,
+      `Fixed geometric anchor: ${snapshot.odinThor.anchor ?? "Earth's center"}`,
+      'Electrical activity transitions from one node-associated zone to the next; this is a core model premise.',
+      `Node positions: reference frame; moving-node transform ${snapshot.odinThor.nodeMotion ?? 'not supplied'}`,
+      `Magnetic poles: ${snapshot.odinThor.magneticPolesRole ?? 'comparison references, not the anchor'}`,
       '— Live observations (density recorded, no threshold) —',
       live.density === null
         ? 'Solar proton density Np —'
@@ -638,8 +646,7 @@ export function createOdinLayer({
         const labels = [];
         const byId = new Map();
         const kinds = [
-          ['known', snapshot.knownPoints],
-          ['cross', snapshot.crossPoints],
+          ['node', snapshot.odinThor.nodes],
           ['v2', snapshot.v2Nodes],
           ['centre', snapshot.centres],
         ];
