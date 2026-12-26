@@ -164,6 +164,51 @@ const normalizePoints = (rows) =>
       }))
     : [];
 
+const normalizeOdinThor = (section) => {
+  if (!section || typeof section !== 'object' || !Array.isArray(section.nodes))
+    return null;
+  const nodes = section.nodes
+    .filter(
+      (node) =>
+        validPoint(node) &&
+        ['sanderson', 'cross'].includes(node.set) &&
+        typeof node.antipode === 'string' &&
+        node.antipode.trim() !== '',
+    )
+    .map((node) => ({
+      name: node.name.trim(),
+      set: node.set,
+      lat: node.lat,
+      lon: node.lon,
+      antipode: node.antipode.trim(),
+    }));
+  if (nodes.length !== 32) return null;
+  const byName = new Map(nodes.map((node) => [node.name, node]));
+  const pairs = nodes.filter((node) => node.name < node.antipode);
+  if (
+    pairs.length !== 16 ||
+    nodes.some((node) => {
+      const opposite = byName.get(node.antipode);
+      if (!opposite || opposite.antipode !== node.name) return true;
+      if (Math.abs(node.lat + opposite.lat) > 0.01) return true;
+      if (Math.abs(Math.abs(node.lat) - 90) < 0.01) return false;
+      let delta = Math.abs(node.lon - opposite.lon) % 360;
+      if (delta > 180) delta = 360 - delta;
+      return Math.abs(delta - 180) > 0.01;
+    })
+  )
+    return null;
+  return {
+    referenceEpoch: textOrNull(section.reference_epoch),
+    anchor: textOrNull(section.anchor),
+    nodeMotion: textOrNull(section.node_motion),
+    transitionRule: textOrNull(section.transition_rule),
+    magneticPolesRole: textOrNull(section.magnetic_poles_role),
+    nodes,
+    antipodalPairs: 16,
+  };
+};
+
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
 /**
@@ -699,10 +744,12 @@ export function normalizeOdinSnapshot(payload, nowMs = Date.now()) {
   const knownPoints = normalizePoints(payload.known_points);
   const crossPoints = normalizePoints(payload.cross_points);
   const v2Nodes = normalizePoints(payload.v2_nodes);
+  const odinThor = normalizeOdinThor(payload.odin_thor);
   if (
     knownPoints.length !== 12 ||
     crossPoints.length !== 20 ||
-    v2Nodes.length !== 4
+    v2Nodes.length !== 4 ||
+    odinThor?.nodes.length !== 32
   )
     return null;
   const axisMeridian = isFiniteNumber(payload.axis_meridian)
@@ -732,6 +779,7 @@ export function normalizeOdinSnapshot(payload, nowMs = Date.now()) {
     knownPoints,
     crossPoints,
     v2Nodes,
+    odinThor,
     centres: normalizePoints(payload.centres),
     zones: normalizeZones(payload.zones),
     autoImf: normalizeAutoImf(payload.auto_imf),
@@ -826,13 +874,15 @@ export function odinStatusLine(snapshot) {
 /** A grid point's card title and detail lines. */
 export function describeOdinPoint(point, kind) {
   const kindLabel =
-    kind === 'known'
-      ? 'Known point'
-      : kind === 'cross'
-        ? 'Cross point'
-        : kind === 'v2'
-          ? 'v2 node (open question)'
-          : 'Centre';
+    kind === 'node'
+      ? 'Odin-Thor node'
+      : kind === 'known'
+        ? 'Known point'
+        : kind === 'cross'
+          ? 'Cross point'
+          : kind === 'v2'
+            ? 'v2 node (open question)'
+            : 'Centre';
   const verdict = verdictForLongitude(point.lon);
   const details = [
     `${kindLabel} · ${point.lat.toFixed(2)}°, ${point.lon.toFixed(2)}°`,
