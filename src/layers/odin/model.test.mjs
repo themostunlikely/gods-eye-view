@@ -41,6 +41,14 @@ const validPayload = () => ({
     { name: 'Freyja Node', lat: -10.81, lon: 103.2 },
     { name: 'Ran Node', lat: -10.81, lon: 139.2 },
   ],
+  odin_thor: {
+    reference_epoch: '2026-11-07',
+    anchor: "Earth's center",
+    node_motion: 'moving; transform pending',
+    transition_rule: 'Electrical activity transitions from one node-associated zone to the next.',
+    magnetic_poles_role: 'moving comparison references, not the geometric anchor',
+    nodes: [{"name":"Bermuda","set":"sanderson","lat":26.57,"lon":-76.8,"antipode":"Wharton Basin"},{"name":"Algerian Sahara","set":"sanderson","lat":26.57,"lon":-4.8,"antipode":"Loyalty Is."},{"name":"Pakistan / Indus","set":"sanderson","lat":26.57,"lon":67.2,"antipode":"Easter Is. Fracture"},{"name":"Devil's Sea","set":"sanderson","lat":26.57,"lon":139.2,"antipode":"S. Atlantic Anomaly"},{"name":"Hamakulia","set":"sanderson","lat":26.57,"lon":-148.8,"antipode":"Eswatini"},{"name":"S. Atlantic Anomaly","set":"sanderson","lat":-26.57,"lon":-40.8,"antipode":"Devil's Sea"},{"name":"Eswatini","set":"sanderson","lat":-26.57,"lon":31.2,"antipode":"Hamakulia"},{"name":"Wharton Basin","set":"sanderson","lat":-26.57,"lon":103.2,"antipode":"Bermuda"},{"name":"Loyalty Is.","set":"sanderson","lat":-26.57,"lon":175.2,"antipode":"Algerian Sahara"},{"name":"Easter Is. Fracture","set":"sanderson","lat":-26.57,"lon":-112.8,"antipode":"Pakistan / Indus"},{"name":"North Pole","set":"sanderson","lat":90,"lon":0,"antipode":"South Pole"},{"name":"South Pole","set":"sanderson","lat":-90,"lon":0,"antipode":"North Pole"},{"name":"Odin","set":"cross","lat":52.63,"lon":-112.8,"antipode":"Forseti"},{"name":"Thor","set":"cross","lat":52.63,"lon":-40.8,"antipode":"Ran"},{"name":"Loki","set":"cross","lat":52.63,"lon":31.2,"antipode":"Vidar"},{"name":"Freyja","set":"cross","lat":52.63,"lon":103.2,"antipode":"Vali"},{"name":"Freyr","set":"cross","lat":52.63,"lon":175.2,"antipode":"Hodr"},{"name":"Baldr","set":"cross","lat":10.81,"lon":-112.8,"antipode":"Hel"},{"name":"Tyr","set":"cross","lat":10.81,"lon":-40.8,"antipode":"Ull"},{"name":"Heimdall","set":"cross","lat":10.81,"lon":31.2,"antipode":"Bragi"},{"name":"Frigg","set":"cross","lat":10.81,"lon":103.2,"antipode":"Njord"},{"name":"Idunn","set":"cross","lat":10.81,"lon":175.2,"antipode":"Skadi"},{"name":"Bragi","set":"cross","lat":-10.81,"lon":-148.8,"antipode":"Heimdall"},{"name":"Njord","set":"cross","lat":-10.81,"lon":-76.8,"antipode":"Frigg"},{"name":"Skadi","set":"cross","lat":-10.81,"lon":-4.8,"antipode":"Idunn"},{"name":"Hel","set":"cross","lat":-10.81,"lon":67.2,"antipode":"Baldr"},{"name":"Ull","set":"cross","lat":-10.81,"lon":139.2,"antipode":"Tyr"},{"name":"Vidar","set":"cross","lat":-52.63,"lon":-148.8,"antipode":"Loki"},{"name":"Vali","set":"cross","lat":-52.63,"lon":-76.8,"antipode":"Freyja"},{"name":"Hodr","set":"cross","lat":-52.63,"lon":-4.8,"antipode":"Freyr"},{"name":"Forseti","set":"cross","lat":-52.63,"lon":67.2,"antipode":"Odin"},{"name":"Ran","set":"cross","lat":-52.63,"lon":139.2,"antipode":"Thor"}],
+  },
   live: {
     density: 4.8,
     speed_kms: 379,
@@ -51,6 +59,17 @@ const validPayload = () => ({
     updated_utc: '2026-11-25T07:00:00Z',
   },
   ground: { telluric_mV_per_km: null, conductivity_S_per_m: null },
+});
+
+test('Odin-Thor requires the canonical 32 nodes and 16 antipodal pairs', () => {
+  const snapshot = normalizeOdinSnapshot(validPayload());
+  assert.equal(snapshot.odinThor.nodes.length, 32);
+  assert.equal(snapshot.odinThor.antipodalPairs, 16);
+  assert.equal(snapshot.odinThor.anchor, "Earth's center");
+  assert.equal(snapshot.odinThor.nodes.find((node) => node.name === 'Bermuda').antipode, 'Wharton Basin');
+  const invalid = validPayload();
+  invalid.odin_thor.nodes.pop();
+  assert.equal(normalizeOdinSnapshot(invalid), null);
 });
 
 test('verdict is the longitude deviation from the -120.5 axis', () => {
