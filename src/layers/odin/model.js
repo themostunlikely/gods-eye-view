@@ -164,6 +164,20 @@ const normalizePoints = (rows) =>
       }))
     : [];
 
+const normalizeHuggsTriangle = (section) => {
+  if (!section || typeof section !== 'object') return null;
+  const vertices = normalizePoints(section.vertices);
+  const odessa = normalizePoints([section.odessa])[0] ?? null;
+  if (vertices.length !== 3 || !odessa) return null;
+  return {
+    label: textOrNull(section.label) ?? 'Huggs Triangle',
+    note: textOrNull(section.note),
+    created: textOrNull(section.created) ?? 'Christmas 2026',
+    vertices,
+    odessa,
+  };
+};
+
 const normalizeOdinThor = (section) => {
   if (!section || typeof section !== 'object' || !Array.isArray(section.nodes))
     return null;
@@ -208,6 +222,7 @@ const normalizeOdinThor = (section) => {
     antipodalPairs: 16,
     bobsCrackTip: normalizePoints(section.bobs_crack_tip),
     bobsCrackLower: normalizePoints(section.bobs_crack_lower),
+    huggsTriangle: normalizeHuggsTriangle(section.huggs_triangle),
   };
 };
 
