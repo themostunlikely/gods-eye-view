@@ -652,10 +652,19 @@ export function createOdinLayer({
         const labels = [];
         const byId = new Map();
         const kinds = [
+          ['known', snapshot.knownPoints],
+          ['cross', snapshot.crossPoints],
+          ['v2', snapshot.v2Nodes],
+          ['centre', snapshot.centres],
           ['node', snapshot.odinThor.nodes],
           ['crackTip', snapshot.odinThor.bobsCrackTip],
           ['crackLower', snapshot.odinThor.bobsCrackLower],
-          ['huggsStar', snapshot.odinThor.huggsTriangle ? [snapshot.odinThor.huggsTriangle.odessa] : []],
+          [
+            'huggsStar',
+            snapshot.odinThor.huggsTriangle
+              ? [snapshot.odinThor.huggsTriangle.odessa]
+              : [],
+          ],
         ];
         for (const [kind, rows] of kinds) {
           rows.forEach((point, index) => {
