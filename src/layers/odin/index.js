@@ -49,6 +49,8 @@ let instances = 0;
 
 const POINT_STYLE = Object.freeze({
   node: { pixelSize: 13, color: '#fbbf24' },
+  crackTip: { pixelSize: 11, color: '#ffffff' },
+  crackLower: { pixelSize: 11, color: '#ff00ff' },
   known: { pixelSize: 12, color: ODIN_COLORS.known },
   cross: { pixelSize: 9, color: ODIN_COLORS.cross },
   v2: { pixelSize: 15, color: ODIN_COLORS.v2 },
@@ -57,6 +59,8 @@ const POINT_STYLE = Object.freeze({
 const LABEL_PRIORITY = Object.freeze({
   v2: 3000,
   node: 2200,
+  crackTip: 2100,
+  crackLower: 2050,
   known: 2000,
   cross: 1000,
   centre: 500,
@@ -645,7 +649,11 @@ export function createOdinLayer({
         const points = [];
         const labels = [];
         const byId = new Map();
-        const kinds = [['node', snapshot.odinThor.nodes]];
+        const kinds = [
+          ['node', snapshot.odinThor.nodes],
+          ['crackTip', snapshot.odinThor.bobsCrackTip],
+          ['crackLower', snapshot.odinThor.bobsCrackLower],
+        ];
         for (const [kind, rows] of kinds) {
           rows.forEach((point, index) => {
             const id = `${PICK_PREFIX}${kind}:${index}`;
